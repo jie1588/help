@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>使用说明</title>
-<meta name="description" content="产品使用教程，按视频一步步操作即可。">
+<title>项目教程库</title>
+<meta name="description" content="精选项目教程，点开就能看图文和视频。">
 <meta name="theme-color" content="#3370ff">
-<meta property="og:title" content="使用说明">
-<meta property="og:description" content="按视频操作，一步一步来即可。">
+<meta property="og:title" content="项目教程库">
+<meta property="og:description" content="精选项目教程，点开就能看图文和视频。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233370ff'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://gh.chjina.com" crossorigin>
 <link rel="dns-prefetch" href="https://gh.chjina.com">
@@ -212,10 +212,138 @@
     .cta-dl{background:#eaf7ef;color:#15803d;border:1px solid #c8e6d2;}
     .cta-bar.only-one a{flex:1;}
   }
+
+  /* ===== 新版项目分享首页 ===== */
+  .wrap.home{max-width:1080px;padding:18px 16px 56px;}
+  .wrap.detail{max-width:760px;padding-top:26px;}
+  .home-mode > #t-pill,.home-mode > #t-title,.home-mode > #t-sub,.home-mode > #t-tip,
+  .home-mode > #proj-sec,.home-mode > #img-sec,.home-mode > #v-head,.home-mode > #sec-wrap,
+  .home-mode > #l-head,.home-mode > #link-wrap,.home-mode > #faq-sec,.home-mode > #t-notice,
+  .home-mode > #t-foot{display:none !important;}
+  .home-banner{position:relative;height:clamp(142px,20vw,232px);border-radius:18px;overflow:hidden;
+    background:linear-gradient(135deg,#101828 0%,#17346b 52%,#2b69e8 100%);isolation:isolate;}
+  .hb-bg{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;transform:scale(1.01);}
+  .hb-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,15,30,.76) 0%,rgba(8,15,30,.42) 52%,rgba(8,15,30,.08) 100%),
+    linear-gradient(0deg,rgba(8,15,30,.58),rgba(8,15,30,0) 55%);}
+  .hb-content{position:absolute;left:clamp(18px,3vw,34px);right:18px;bottom:clamp(16px,2.4vw,28px);z-index:2;color:#fff;}
+  .hb-kicker{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.16em;
+    color:rgba(255,255,255,.72);text-transform:uppercase;margin-bottom:8px;}
+  .hb-kicker:before{content:"";width:20px;height:1px;background:rgba(255,255,255,.55);}
+  .hb-title{font-size:clamp(24px,3.4vw,40px);line-height:1.16;font-weight:750;letter-spacing:-.04em;
+    margin:0 0 6px;text-shadow:0 1px 16px rgba(0,0,0,.28);}
+  .hb-sub{font-size:clamp(12px,1.4vw,15px);line-height:1.55;color:rgba(255,255,255,.8);margin:0;
+    max-width:620px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:24px 2px 13px;}
+  .home-head h2{font-size:19px;line-height:1.3;margin:0;font-weight:700;letter-spacing:-.02em;}
+  .home-head p{font-size:12px;color:var(--text-3);margin:5px 0 0;}
+  .home-count{font-size:12px;color:var(--text-3);background:#fff;border:1px solid var(--line);
+    border-radius:99px;padding:4px 10px;white-space:nowrap;}
+  .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .home-card-wrap{position:relative;min-width:0;}
+  .home-card{display:block;background:#fff;border:1px solid #e9ebef;border-radius:16px;overflow:hidden;
+    text-decoration:none;color:var(--text);box-shadow:0 1px 2px rgba(16,24,40,.04);
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;}
+  .home-card:hover{transform:translateY(-3px);border-color:#d8dde6;box-shadow:0 12px 28px rgba(16,24,40,.10);}
+  .hc-cover{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#eef3ff,#dfe8ff);overflow:hidden;}
+  .hc-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease;}
+  .home-card:hover .hc-cover img{transform:scale(1.035);}
+  .hc-empty{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#3370ff;opacity:.7;}
+  .hc-empty svg{width:42px;height:42px;}
+  .hc-body{padding:12px 13px 13px;}
+  .hc-title{font-size:14px;font-weight:650;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden;min-height:40px;}
+  .hc-desc{font-size:12px;line-height:1.55;color:var(--text-3);margin-top:5px;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:18px;}
+  .hc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;
+    padding-top:9px;border-top:1px solid #f0f2f5;font-size:11px;color:var(--text-3);}
+  .hc-meta .hc-arrow{color:var(--blue);font-weight:600;}
+  .hc-share{position:absolute;top:9px;right:9px;z-index:2;width:32px;height:32px;border:0;border-radius:50%;
+    background:rgba(255,255,255,.9);backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(16,24,40,.12);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;color:#344054;padding:0;}
+  .hc-share svg{width:16px;height:16px;}
+  .hc-share:hover{background:#fff;color:var(--blue);}
+  .home-empty{padding:44px 16px 50px;text-align:center;border:1px dashed #dfe3ea;border-radius:16px;
+    background:rgba(255,255,255,.7);color:var(--text-3);font-size:13px;margin-top:6px;}
+  .home-empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px;}
+  .site-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+    background:rgba(23,28,38,.92);color:#fff;font-size:13px;line-height:1.4;padding:9px 15px;border-radius:10px;
+    z-index:99999;opacity:0;pointer-events:none;transition:.22s;max-width:86vw;text-align:center;}
+  .site-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .proj-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;}
+  .proj-topbar .proj-back{margin:0;}
+  .share-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d7dce5;background:#fff;
+    color:#344054;border-radius:9px;padding:7px 11px;font-size:12px;line-height:1;cursor:pointer;
+    font-family:inherit;transition:.16s;}
+  .share-btn:hover{border-color:#b9c6dc;color:var(--blue);background:#f8faff;}
+  .share-btn svg{width:15px;height:15px;}
+  .doc-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg-2);display:block;margin-bottom:14px;}
+  .doc-lead{font-size:14px;color:var(--text-2);line-height:1.7;margin:0 0 18px;}
+  .proj-missing{padding:10px 0 30px;text-align:center;}
+  .proj-missing h2{font-size:18px;margin:0 0 7px;}
+  .proj-missing p{font-size:13px;color:var(--text-3);margin:0 0 16px;}
+  .proj-missing a{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;
+    font-size:13px;padding:9px 16px;border-radius:9px;}
+  @media(min-width:700px){
+    .home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+    .hc-title{font-size:15px;}
+    .home-head h2{font-size:21px;}
+  }
+  @media(min-width:1024px){
+    .home-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+  }
+  @media(max-width:520px){
+    .wrap.home{padding:12px 12px 44px;}
+    .home-banner{border-radius:14px;height:clamp(138px,38vw,180px);}
+    .hb-content{bottom:16px;left:16px;right:14px;}
+    .hb-title{font-size:22px;}
+    .hb-sub{font-size:12px;}
+    .home-head{margin:18px 2px 11px;}
+    .home-head h2{font-size:17px;}
+    .home-head p{display:none;}
+    .home-grid{gap:11px;}
+    .hc-body{padding:10px 10px 11px;}
+    .hc-title{font-size:13px;min-height:37px;}
+    .hc-desc{display:none;}
+    .hc-meta{font-size:10px;margin-top:7px;padding-top:7px;}
+    .hc-share{width:28px;height:28px;top:7px;right:7px;}
+    .hc-share svg{width:14px;height:14px;}
+  }
+  /* 产品页内的项目卡片也统一竖版 */
+  .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .proj-card{flex-direction:column;align-items:stretch;gap:0;border-radius:12px;padding:0;}
+  .proj-cover{width:100%;height:auto;aspect-ratio:4/3;border-radius:0;}
+  .proj-main{padding:9px 10px 10px;}
+  .proj-title{font-size:13px;min-height:36px;}
+  .proj-more{display:block;font-size:10px;margin-top:6px;color:var(--blue);}
+  @media(min-width:700px){
+    .proj-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+    .proj-cover{flex-basis:auto;width:100%;height:auto;}
+  }
 </style>
 </head>
 <body oncontextmenu="return false">
-<div class="wrap">
+<div class="wrap" id="page-wrap">
+  <div id="home-sec" style="display:none">
+    <div class="home-banner" id="home-banner" aria-label="项目教程横幅">
+      <div class="hb-bg" id="hb-bg"></div>
+      <div class="hb-shade"></div>
+      <div class="hb-content">
+        <div class="hb-kicker">PROJECT TUTORIALS</div>
+        <h1 class="hb-title" id="hb-title">项目教程库</h1>
+        <p class="hb-sub" id="hb-sub"></p>
+      </div>
+    </div>
+    <div class="home-head">
+      <div><h2>项目教程</h2><p>精选项目教程，点开即可查看图文与视频</p></div>
+      <span class="home-count" id="home-count"></span>
+    </div>
+    <div class="home-grid" id="home-grid"></div>
+    <div class="home-empty" id="home-empty" style="display:none">
+      <strong>项目教程正在整理中</strong>
+      新项目会陆续上线，稍后再来看看。
+    </div>
+  </div>
   <span class="pill" id="t-pill"></span>
   <h1 id="t-title"></h1>
   <p class="sub" id="t-sub"></p>
@@ -247,6 +375,7 @@
   <div class="foot" id="t-foot"></div>
 </div>
 <div class="cta-bar" id="cta-bar" style="display:none"></div>
+<div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ============================================================
@@ -262,9 +391,9 @@ const CONFIG = {
     二维码说明: "注：浏览器扫码下载",
     显示底部操作条: true,
     项目教程入口: {
-      标题: "项目教程合集123",
-      简介: "点击查看其他项目",
-      封面: "posters/entry-cover-1795967621800.png",
+      标题: "项目教程库",
+      简介: "精选项目教程，点开就能看图文和视频",
+      封面: "",
       显示: true
     },
     项目教程: [
@@ -273,14 +402,55 @@ const CONFIG = {
         标题: "新项目教程",
         简介: "",
         封面: "",
+        显示: false,
+        显示产品: [],
+        块: [
+          {
+            类型: "文字",
+            样式: "标题",
+            内容: "项目介绍"
+          },
+          {
+            类型: "文字",
+            样式: "正文",
+            内容: "在这里写操作步骤…"
+          }
+        ]
+      },
+      {
+        id: "pmx2403og8i",
+        标题: "视频上传测试-可删除",
+        简介: "验证项目教程库上传视频字段",
+        封面: "",
         显示: true,
         显示产品: [
-          "tx",
-          "xh",
-          "jj",
-          "lbt",
-          "fqy"
+          "xh"
         ],
+        块: [
+          {
+            类型: "文字",
+            样式: "标题",
+            内容: "项目介绍"
+          },
+          {
+            类型: "文字",
+            样式: "正文",
+            内容: "在这里写操作步骤…"
+          },
+          {
+            类型: "视频",
+            地址: "https://github.com/jie1588/help/releases/download/v1/pj-pmx2403og8i-1795973083437.mp4",
+            说明: ""
+          }
+        ]
+      },
+      {
+        id: "pmx241sxs45",
+        标题: "草稿保存测试-可删除",
+        简介: "不勾产品也应该能保存",
+        封面: "",
+        显示: true,
+        显示产品: [],
         块: [
           {
             类型: "文字",
@@ -525,7 +695,36 @@ const ICO={
 };
 /* 完整右侧箭头：实心三角头 + 箭杆，替代残缺的字符箭头 */
 const ARROW_SVG='<svg viewBox="0 0 24 24"><path d="M3.5 12h12.6" stroke="#3370ff" stroke-width="2.3" stroke-linecap="round"/><path d="M12.6 5.2L20 12l-7.4 6.8z" fill="#3370ff"/></svg>';
+const SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.2 10.9l7.6-4.4M8.2 13.1l7.6 4.4"/></svg>';
 function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+let __siteToastTimer=0;
+function siteToast(msg){
+  const el=document.getElementById("site-toast");
+  if(!el) return;
+  el.textContent=msg||"";
+  el.classList.add("show");
+  clearTimeout(__siteToastTimer);
+  __siteToastTimer=setTimeout(function(){ el.classList.remove("show"); },2200);
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.left="-9999px";
+    document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand("copy"); ta.remove();
+    if(!ok) throw new Error("copy failed");
+    return true;
+  }catch(e){
+    window.prompt("复制下面的项目链接分享：",text);
+    return false;
+  }
+}
 
 const params=new URLSearchParams(location.search);
 /* 后台“预览当前产品”会带 preview=1，并先把未保存的编辑放进 localStorage。
@@ -543,11 +742,14 @@ if(params.get("preview")==="1"){
   }catch(e){}
 }
 const key=(params.get("s")||"").toLowerCase();
-const isCollection=params.get("c")==="1" || params.get("projects")==="1";
+/* 根网址（无 s 参数）直接进入项目教程首页；?projects=1 / ?c=1 继续兼容为首页。
+   ?p=项目ID 可直接打开项目详情，不再要求先带 ?s=。 */
+const isHome=!key;
+const isCollection=isHome;
 const G=CONFIG.全局;
-const S=key?CONFIG.脚本[key]:(isCollection?{名称:"项目合集",标题:"项目教程合集",副标题:"点击查看所有项目教程",链接:[],图片:[],视频:[],常见问题:[],二维码:"",二维码说明:""}:null);
+const S=key?CONFIG.脚本[key]:(isHome?{名称:"项目教程库",标题:"项目教程库",副标题:"精选项目教程，点开就能看图文和视频",链接:[],图片:[],视频:[],常见问题:[],二维码:"",二维码说明:""}:null);
 
-/* 必须带对应教程的 ?s=，或使用独立项目合集 ?projects=1；根地址和错误代号不给教程 */
+/* 有 s 但代号错误时才显示“完整链接”提示；根地址不再拦截 */
 if(!S){
   document.title="请使用完整教程链接";
   const gate=document.querySelector(".wrap");
@@ -644,174 +846,265 @@ window.addEventListener("popstate",function(){
   wrapEl.appendChild(row);
 });
 
-/* 项目教程：默认不显示；后台添加且开启“前台显示”后才出现 */
+/* 项目教程：根地址首页 + ?p=详情 + 产品页兼容 */
 let projectDetail=false;
-(function renderProjects(){
-  const allGlobal=Array.isArray((CONFIG.全局||{}).项目教程)?CONFIG.全局.项目教程:[];
-  const legacy=isCollection?[]:(Array.isArray(me.项目教程)?me.项目教程.map(function(pr){return Object.assign({},pr,{显示产品:[key]});}):[]);
-  const seen={};
-  const merged=allGlobal.concat(legacy).filter(function(x){
-    if(!x||!x.id||seen[x.id]) return false;
-    seen[x.id]=1; return true;
-  });
-  const list=merged.filter(function(x){
-    if(!x||x.显示===false||!String(x.标题||"").trim()) return false;
-    const products=Array.isArray(x.显示产品)?x.显示产品:[key];
-    return isCollection ? products.length>0 : products.indexOf(key)>=0;
-  });
-  if(!list.length){
-    if(isCollection){
-      projectDetail=true;
-      ["v-head","sec-wrap","img-sec","l-head","link-wrap","faq-sec","t-notice","t-tip"].forEach(function(id){
-        const el=document.getElementById(id); if(el) el.style.display="none";
-      });
-      const cta=document.getElementById("cta-bar"); if(cta){cta.style.display="none";cta.innerHTML="";}
-      document.getElementById("t-pill").textContent="项目合集";
-      document.getElementById("t-title").textContent="项目合集";
-      const sub=document.getElementById("t-sub");
-      sub.style.display=""; sub.textContent="项目教程正在整理中，敬请期待";
-      document.title="项目合集";
-      const secEl=document.getElementById("proj-sec"), headEl=document.getElementById("proj-head"), entryBox=document.getElementById("proj-entry");
-      if(secEl) secEl.style.display="block";
-      if(headEl) headEl.style.display="none";
-      if(entryBox) entryBox.style.display="none";
-      const box=document.getElementById("proj-wrap");
-      if(box) box.innerHTML='<div class="proj-empty">暂无项目教程，稍后再来看看。</div>';
+const projectPreviewQS=params.get("preview")==="1"?"&preview=1":"";
+const projectPageWrap=document.getElementById("page-wrap");
+const homeSec=document.getElementById("home-sec");
+
+function collectProjects(all){
+  const seen={},out=[];
+  function add(pr,extraProducts){
+    if(!pr||!pr.id||seen[pr.id]) return;
+    seen[pr.id]=1;
+    const cp=Object.assign({},pr);
+    if(extraProducts){
+      const products=Array.isArray(cp.显示产品)?cp.显示产品.slice():[];
+      extraProducts.forEach(function(c){ if(products.indexOf(c)<0) products.push(c); });
+      cp.显示产品=products;
     }
+    out.push(cp);
+  }
+  const globalList=Array.isArray((CONFIG.全局||{}).项目教程)?CONFIG.全局.项目教程:[];
+  globalList.forEach(function(pr){ add(pr); });
+  Object.keys(CONFIG.脚本||{}).forEach(function(code){
+    if(!all && code!==key) return;
+    const arr=CONFIG.脚本[code]&&Array.isArray(CONFIG.脚本[code].项目教程)?CONFIG.脚本[code].项目教程:[];
+    arr.forEach(function(pr){
+      if(!pr||!pr.id) return;
+      add(pr,[code]);
+    });
+  });
+  return out;
+}
+function isPublished(pr){
+  return !!pr && pr.显示!==false && String(pr.标题||"").trim() &&
+    Array.isArray(pr.显示产品) && pr.显示产品.length>0;
+}
+function setPageMode(mode){
+  projectPageWrap.classList.remove("home","home-mode","detail");
+  if(mode==="home") projectPageWrap.classList.add("home","home-mode");
+  else if(mode==="detail") projectPageWrap.classList.add("detail");
+}
+function hideMainSections(includeFoot){
+  const ids=["v-head","sec-wrap","img-sec","l-head","link-wrap","faq-sec","t-notice","t-tip"];
+  if(includeFoot) ids.push("t-foot");
+  ids.forEach(function(id){ const el=document.getElementById(id); if(el) el.style.display="none"; });
+  const cta=document.getElementById("cta-bar");
+  if(cta){ cta.style.display="none"; cta.innerHTML=""; }
+}
+function projectVideoBlock(b,one){
+  return '<div class="doc-block"><div class="doc-video-box"><video class="doc-video" controls playsinline preload="metadata" src="'+esc(b.地址)+'"></video>'+
+    '<div class="doc-video-hint">视频加载中，网络较慢时请再等几秒…</div>'+
+    '<div class="doc-video-fail"><div>视频加载失败，可能是网络慢或服务器延迟。<br>请稍等后重试，或切换到手机流量再试。</div><button type="button">重试</button></div></div>'+
+    (b.说明?'<div class="doc-cap">'+esc(b.说明)+'</div>':'')+'</div>';
+}
+function bindVideoGuards(root){
+  root.querySelectorAll(".doc-video-box").forEach(function(box){
+    const v=box.querySelector("video"), hint=box.querySelector(".doc-video-hint"), fail=box.querySelector(".doc-video-fail");
+    if(!v||!hint||!fail) return;
+    let timer=0;
+    function clearTimer(){ if(timer){clearTimeout(timer);timer=0;} }
+    function showHint(){ if(!v.error) hint.style.display="block"; }
+    function hideHint(){ hint.style.display="none"; }
+    v.addEventListener("loadstart",function(){ hideHint(); fail.style.display="none"; clearTimer(); });
+    v.addEventListener("waiting",function(){ clearTimer(); timer=setTimeout(showHint,8000); });
+    v.addEventListener("stalled",function(){ clearTimer(); timer=setTimeout(showHint,8000); });
+    v.addEventListener("loadeddata",function(){ clearTimer(); hideHint(); fail.style.display="none"; });
+    v.addEventListener("playing",function(){ clearTimer(); hideHint(); fail.style.display="none"; });
+    v.addEventListener("error",function(){
+      clearTimer(); hideHint(); fail.style.display="flex";
+      const msg=fail.querySelector("div");
+      if(msg) msg.innerHTML=navigator.onLine===false
+        ? "当前网络已断开。<br>请恢复网络后点“重试”，或使用手机流量。"
+        : "视频加载失败，可能是网络慢或服务器延迟。<br>请稍等后重试，或切换到手机流量再试。";
+    });
+    const retry=fail.querySelector("button");
+    if(retry) retry.addEventListener("click",function(){
+      fail.style.display="none"; hint.textContent="正在重试，请稍等…"; hint.style.display="block";
+      try{ v.load(); v.play().catch(function(){}); }catch(e){}
+    });
+  });
+}
+function projectCardHtml(x,href){
+  const cover=x.封面
+    ? '<img src="'+esc(x.封面)+'" alt="'+esc(x.标题)+'" loading="lazy">'
+    : '<div class="hc-empty">'+(ICO.doc||"")+'</div>';
+  return '<div class="home-card-wrap"><a class="home-card" href="'+href+'">'+
+    '<div class="hc-cover">'+cover+'</div>'+
+    '<div class="hc-body"><div class="hc-title">'+esc(x.标题)+'</div>'+
+    (x.简介?'<div class="hc-desc">'+esc(x.简介)+'</div>':'')+
+    '<div class="hc-meta"><span>图文 / 视频教程</span><span class="hc-arrow">查看 ›</span></div></div></a>'+
+    '<button class="hc-share" type="button" data-share="'+esc(x.id)+'" aria-label="分享'+esc(x.标题)+'">'+SHARE_SVG+'</button></div>';
+}
+function bindShare(scope){
+  scope.querySelectorAll("[data-share]").forEach(function(btn){
+    btn.addEventListener("click",function(e){
+      e.preventDefault(); e.stopPropagation();
+      shareProject(btn.getAttribute("data-share"));
+    });
+  });
+}
+function shareProject(id){
+  const pr=collectProjects(true).find(function(x){return x.id===id;});
+  const url="https://ouo888.top/?p="+encodeURIComponent(id);
+  const payload={title:(pr?pr.标题:"项目教程")+" · 项目教程库",text:(pr&&pr.简介)||"项目教程，点开就能看图文和视频",url:url};
+  if(navigator.share){
+    navigator.share(payload).catch(function(err){
+      if(err&&err.name==="AbortError") return;
+      copyText(url).then(function(){ siteToast("项目链接已复制，可直接发送"); });
+    });
     return;
   }
-  const entryCfg=Object.assign({标题:"项目教程合集",简介:"点击查看其他项目",封面:"",显示:true},CONFIG.全局.项目教程入口||{});
-  if(!isCollection && entryCfg.显示===false) return;
+  copyText(url).then(function(){ siteToast("项目链接已复制，可直接发送"); });
+}
+function renderHome(list){
+  projectDetail=true;
+  setPageMode("home");
+  homeSec.style.display="block";
+  hideMainSections(true);
+  const entryCfg=Object.assign({标题:"项目教程库",简介:"精选项目教程，点开就能看图文和视频",封面:"",显示:true},CONFIG.全局.项目教程入口||{});
+  document.getElementById("t-pill").textContent="项目教程库";
+  document.getElementById("t-title").textContent=entryCfg.标题||"项目教程库";
+  const sub=document.getElementById("t-sub"); sub.style.display=""; sub.textContent=entryCfg.简介||"";
+  document.title=entryCfg.标题||"项目教程库";
+  const hbTitle=document.getElementById("hb-title"), hbSub=document.getElementById("hb-sub"), hbBg=document.getElementById("hb-bg");
+  hbTitle.textContent=entryCfg.标题||"项目教程库";
+  hbSub.textContent=entryCfg.简介||"精选项目教程，点开就能看图文和视频";
+  hbBg.style.backgroundImage=entryCfg.封面?'url("'+String(entryCfg.封面).replace(/"/g,"%22")+'")':"none";
+  document.getElementById("home-count").textContent=list.length?("共 "+list.length+" 个项目"):"持续更新";
+  const grid=document.getElementById("home-grid"), empty=document.getElementById("home-empty");
+  grid.style.display=list.length?"grid":"none";
+  empty.style.display=list.length?"none":"block";
+  grid.innerHTML=list.map(function(x){
+    return projectCardHtml(x,"?p="+encodeURIComponent(x.id)+projectPreviewQS);
+  }).join("");
+  bindShare(grid);
+}
+function renderDetail(one,backHref,backLabel){
+  projectDetail=true;
+  setPageMode("detail");
+  homeSec.style.display="none";
+  hideMainSections(true);
   const sec=document.getElementById("proj-sec");
   const wrap=document.getElementById("proj-wrap");
   const head=document.getElementById("proj-head");
   const entryEl=document.getElementById("proj-entry");
-  const pkey=(params.get("p")||"").trim();
-  const isList=isCollection ? !pkey : params.get("plist")==="1";
-  const previewQS=params.get("preview")==="1"?"&preview=1":"";
-  const one=pkey?list.find(function(x){return x.id===pkey;}):null;
-
-  if(one){
-    /* 文档式详情：只显示这个项目，不显示教程列表 */
-    projectDetail=true;
-    ["v-head","sec-wrap","img-sec","l-head","link-wrap","faq-sec","t-notice","t-tip"].forEach(function(id){
-      const el=document.getElementById(id); if(el) el.style.display="none";
-    });
-    const cta=document.getElementById("cta-bar"); if(cta){cta.style.display="none";cta.innerHTML="";}
-    document.getElementById("t-title").textContent=one.标题;
-    document.getElementById("t-pill").textContent="项目合集";
-    const sub=document.getElementById("t-sub");
-    sub.style.display="";
-    sub.textContent=one.简介||"";
-    document.title=one.标题;
-    head.style.display="none";
-    entryEl.style.display="none";
-    sec.style.display="block";
-    const backHref=isCollection
-      ? "?projects=1"+previewQS
-      : "?s="+encodeURIComponent(key)+"&plist=1"+previewQS;
-    let h='<a class="proj-back" href="'+backHref+'">← 返回项目列表</a>';
-    if(one.封面) h+='<div class="doc-block"><img class="doc-img" src="'+esc(one.封面)+'" alt="'+esc(one.标题)+'" loading="lazy"></div>';
-    const blocks=Array.isArray(one.块)?one.块:[];
-    blocks.forEach(function(b){
-      if(!b||b.显示===false) return;
-      if(b.类型==="文字"){
-        const t=String(b.内容||"");
-        if(!t.trim()) return;
-        h+='<div class="doc-block">'+(b.样式==="标题"
-          ? '<div class="doc-h">'+esc(t)+'</div>'
-          : '<div class="doc-p">'+esc(t)+'</div>')+'</div>';
-      }else if(b.类型==="图片"){
-        if(!b.地址) return;
-        h+='<div class="doc-block"><img class="doc-img" src="'+esc(b.地址)+'" alt="'+esc(b.说明||one.标题)+'" loading="lazy">'+
-          (b.说明?'<div class="doc-cap">'+esc(b.说明)+'</div>':'')+'</div>';
-      }else if(b.类型==="视频"){
-        if(!b.地址) return;
-        h+='<div class="doc-block"><div class="doc-video-box"><video class="doc-video" controls playsinline preload="metadata" src="'+esc(b.地址)+'"></video>'+
-          '<div class="doc-video-hint">视频加载中，网络较慢时请再等几秒…</div>'+
-          '<div class="doc-video-fail"><div>视频加载失败，可能是网络慢或服务器延迟。<br>请稍等后重试，或切换到手机流量再试。</div><button type="button">重试</button></div></div>'+
-          (b.说明?'<div class="doc-cap">'+esc(b.说明)+'</div>':'')+'</div>';
-      }
-    });
-    wrap.innerHTML=h;
-    wrap.querySelectorAll(".doc-video-box").forEach(function(box){
-      const v=box.querySelector("video"), hint=box.querySelector(".doc-video-hint"), fail=box.querySelector(".doc-video-fail");
-      if(!v||!hint||!fail) return;
-      let timer=0;
-      function clearTimer(){ if(timer){clearTimeout(timer);timer=0;} }
-      function showHint(){ if(!v.error) hint.style.display="block"; }
-      function hideHint(){ hint.style.display="none"; }
-      v.addEventListener("loadstart",function(){ hideHint(); fail.style.display="none"; clearTimer(); });
-      v.addEventListener("waiting",function(){ clearTimer(); timer=setTimeout(showHint,8000); });
-      v.addEventListener("stalled",function(){ clearTimer(); timer=setTimeout(showHint,8000); });
-      v.addEventListener("loadeddata",function(){ clearTimer(); hideHint(); fail.style.display="none"; });
-      v.addEventListener("playing",function(){ clearTimer(); hideHint(); fail.style.display="none"; });
-      v.addEventListener("error",function(){
-        clearTimer(); hideHint(); fail.style.display="flex";
-        const msg=fail.querySelector("div");
-        if(msg) msg.innerHTML=navigator.onLine===false
-          ? "当前网络已断开。<br>请恢复网络后点“重试”，或使用手机流量。"
-          : "视频加载失败，可能是网络慢或服务器延迟。<br>请稍等后重试，或切换到手机流量再试。";
-      });
-      const retry=fail.querySelector("button");
-      if(retry) retry.addEventListener("click",function(){
-        fail.style.display="none"; hint.textContent="正在重试，请稍等…"; hint.style.display="block";
-        try{ v.load(); v.play().catch(function(){}); }catch(e){}
-      });
-    });
-    return;
-  }
-
-  if(isList){
-    /* 项目列表页：只显示项目网格，每排 2 个（手机）/3 个（桌面） */
-    projectDetail=true;
-    ["v-head","sec-wrap","img-sec","l-head","link-wrap","faq-sec","t-notice","t-tip"].forEach(function(id){
-      const el=document.getElementById(id); if(el) el.style.display="none";
-    });
-    const cta=document.getElementById("cta-bar"); if(cta){cta.style.display="none";cta.innerHTML="";}
-    document.getElementById("t-title").textContent=isCollection?"项目教程合集":"项目教程";
-    document.getElementById("t-pill").textContent="项目合集";
-    const sub=document.getElementById("t-sub");
-    sub.style.display=""; sub.textContent="共 "+list.length+" 个项目，点击查看完整内容";
-    document.title=isCollection?"项目合集":"项目教程";
-    sec.style.display="block";
-    head.style.display="none";
-    entryEl.style.display="none";
-    const cards=list.map(function(x){
-      const cover=x.封面
-        ? '<img class="proj-cover" src="'+esc(x.封面)+'" alt="" loading="lazy">'
-        : '<div class="proj-cover proj-cover-empty">'+(ICO.doc||"")+'</div>';
-      const href=isCollection
-        ? "?projects=1&p="+encodeURIComponent(x.id)+previewQS
-        : "?s="+encodeURIComponent(key)+"&p="+encodeURIComponent(x.id)+previewQS;
-      return '<a class="proj-card" href="'+href+'">'+
-        cover+'<div class="proj-main"><div class="proj-title">'+esc(x.标题)+'</div><div class="proj-more">点击查看 ›</div></div></a>';
-    }).join("");
-    wrap.innerHTML=(isCollection?"":'<a class="proj-back" href="?s='+encodeURIComponent(key)+previewQS+'">← 返回教程首页</a>')+
-      '<div class="proj-grid">'+cards+'</div>';
-    return;
-  }
-
-  /* 教程首页：只显示一个长条入口，点进去才是项目列表 */
-  sec.style.display="block";
-  head.style.display="";
-  wrap.innerHTML="";
-  entryEl.style.display="flex";
+  sec.style.display="block"; head.style.display="none"; entryEl.style.display="none";
+  document.getElementById("t-pill").textContent="项目教程";
+  document.getElementById("t-title").textContent=one.标题;
+  const sub=document.getElementById("t-sub"); sub.style.display=""; sub.textContent=one.简介||"";
+  document.title=one.标题+" · 项目教程库";
+  let h='<div class="proj-topbar"><a class="proj-back" href="'+esc(backHref)+'">← '+esc(backLabel)+'</a>'+
+    '<button class="share-btn" type="button" data-share="'+esc(one.id)+'" aria-label="分享'+esc(one.标题)+'">'+SHARE_SVG+'<span>分享</span></button></div>';
+  if(one.封面) h+='<img class="doc-cover" src="'+esc(one.封面)+'" alt="'+esc(one.标题)+'" loading="lazy">';
+  const blocks=Array.isArray(one.块)?one.块:[];
+  blocks.forEach(function(b){
+    if(!b||b.显示===false) return;
+    if(b.类型==="文字"){
+      const t=String(b.内容||"");
+      if(!t.trim()) return;
+      h+='<div class="doc-block">'+(b.样式==="标题"
+        ? '<div class="doc-h">'+esc(t)+'</div>'
+        : '<div class="doc-p">'+esc(t)+'</div>')+'</div>';
+    }else if(b.类型==="图片"){
+      if(!b.地址) return;
+      h+='<div class="doc-block"><img class="doc-img" src="'+esc(b.地址)+'" alt="'+esc(b.说明||one.标题)+'" loading="lazy">'+
+        (b.说明?'<div class="doc-cap">'+esc(b.说明)+'</div>':'')+'</div>';
+    }else if(b.类型==="视频"){
+      if(!b.地址) return;
+      h+=projectVideoBlock(b,one);
+    }
+  });
+  if(!blocks.length) h+='<div class="doc-p" style="color:var(--text-3);padding:8px 0 18px">这个项目还没有添加正文内容。</div>';
+  wrap.innerHTML=h;
+  bindShare(wrap);
+  bindVideoGuards(wrap);
+}
+function renderMissing(title,msg,backHref,backLabel){
+  projectDetail=true;
+  setPageMode("detail");
+  homeSec.style.display="none";
+  hideMainSections(true);
+  const sec=document.getElementById("proj-sec"),wrap=document.getElementById("proj-wrap"),head=document.getElementById("proj-head"),entryEl=document.getElementById("proj-entry");
+  sec.style.display="block"; head.style.display="none"; entryEl.style.display="none";
+  document.getElementById("t-pill").textContent="项目教程";
+  document.getElementById("t-title").textContent=title;
+  const sub=document.getElementById("t-sub"); sub.style.display=""; sub.textContent="";
+  document.title=title+" · 项目教程库";
+  wrap.innerHTML='<div class="proj-missing"><h2>'+esc(title)+'</h2><p>'+esc(msg)+'</p><a href="'+esc(backHref)+'">← '+esc(backLabel)+'</a></div>';
+}
+function renderProductList(list){
+  projectDetail=true;
+  setPageMode("detail");
+  homeSec.style.display="none";
+  hideMainSections(true);
+  const sec=document.getElementById("proj-sec"),wrap=document.getElementById("proj-wrap"),head=document.getElementById("proj-head"),entryEl=document.getElementById("proj-entry");
+  sec.style.display="block"; head.style.display="none"; entryEl.style.display="none";
+  document.getElementById("t-pill").textContent="项目教程";
+  document.getElementById("t-title").textContent="项目教程";
+  const sub=document.getElementById("t-sub"); sub.style.display=""; sub.textContent=list.length?("共 "+list.length+" 个项目，点击查看完整内容"):"项目教程正在整理中，敬请期待";
+  document.title="项目教程";
+  let cards=list.map(function(x){
+    return projectCardHtml(x,"?s="+encodeURIComponent(key)+"&p="+encodeURIComponent(x.id)+projectPreviewQS);
+  }).join("");
+  wrap.innerHTML='<a class="proj-back" href="?s='+encodeURIComponent(key)+projectPreviewQS+'">← 返回教程首页</a>'+
+    (list.length?'<div class="proj-grid">'+cards+'</div>':'<div class="proj-empty">暂无项目教程，稍后再来看看。</div>');
+  bindShare(wrap);
+}
+function renderProductEntry(list){
+  projectDetail=false;
+  setPageMode("none");
+  homeSec.style.display="none";
+  const entryCfg=Object.assign({标题:"项目教程库",简介:"点击查看其他项目",封面:"",显示:true},CONFIG.全局.项目教程入口||{});
+  const sec=document.getElementById("proj-sec"),wrap=document.getElementById("proj-wrap"),head=document.getElementById("proj-head"),entryEl=document.getElementById("proj-entry");
+  if(entryCfg.显示===false){ sec.style.display="none"; return; }
+  sec.style.display="block"; head.style.display=""; wrap.innerHTML=""; entryEl.style.display="flex";
   const coverSrc=entryCfg.封面||list[0].封面||"";
   const entryCover=coverSrc
     ? '<span class="pe-cover"><img src="'+esc(coverSrc)+'" alt=""></span>'
     : '<span class="pe-cover">'+(ICO.doc||"")+'</span>';
-  entryEl.href="?s="+encodeURIComponent(key)+"&plist=1"+previewQS;
-  entryEl.innerHTML=entryCover+'<span class="pe-main"><span class="pe-title">'+esc(entryCfg.标题||"项目教程合集")+'</span>'+
+  entryEl.href="?s="+encodeURIComponent(key)+"&plist=1"+projectPreviewQS;
+  entryEl.innerHTML=entryCover+'<span class="pe-main"><span class="pe-title">'+esc(entryCfg.标题||"项目教程库")+'</span>'+
     '<span class="pe-sub">'+esc(entryCfg.简介||"点击查看其他项目")+' · 共 '+list.length+' 个</span></span>'+
     '<span class="pe-arrow">'+ARROW_SVG+'</span>';
-  /* 首页按后台开关显示底部固定条 */
   const cta=document.getElementById("cta-bar");
-  if(cta){
-    if(CONFIG.全局.显示底部操作条===false) cta.style.display="none";
-    else cta.style.display="";
+  if(cta){ cta.style.display=CONFIG.全局.显示底部操作条===false?"none":""; }
+}
+
+(function renderProjects(){
+  const pkey=(params.get("p")||"").trim();
+  const fromCode=(params.get("from")||"").toLowerCase();
+  const fromValid=fromCode&&CONFIG.脚本[fromCode]?fromCode:"";
+  const homeBack=projectPreviewQS?"?preview=1":"./";
+  const allProjects=collectProjects(true);
+  const homeList=allProjects.filter(isPublished);
+  const productList=collectProjects(false).filter(function(x){
+    if(!isPublished(x)) return false;
+    return (x.显示产品||[]).indexOf(key)>=0;
+  });
+
+  if(pkey){
+    let one=null;
+    if(isHome){
+      one=allProjects.find(function(x){return x.id===pkey;});
+      if(one&&!isPublished(one)) one=null;
+      if(!one){ renderMissing("项目不存在或已下架","这个项目可能已被删除或尚未发布。",fromValid?"?s="+fromValid:homeBack,"返回首页"); return; }
+      const backHref=fromValid?("?s="+encodeURIComponent(fromValid)):homeBack;
+      renderDetail(one,backHref,fromValid?("返回"+esc((CONFIG.脚本[fromValid]||{}).名称||"产品教程")):"返回首页");
+    }else{
+      one=productList.find(function(x){return x.id===pkey;});
+      if(!one){ renderMissing("项目不存在或未开放","这个项目可能已下架，或没有勾选当前产品。","?s="+encodeURIComponent(key)+"&plist=1"+projectPreviewQS,"返回项目列表"); return; }
+      renderDetail(one,"?s="+encodeURIComponent(key)+"&plist=1"+projectPreviewQS,"返回项目列表");
+    }
+    return;
   }
+
+  if(isHome){ renderHome(homeList); return; }
+  if(params.get("plist")==="1"){ renderProductList(productList); return; }
+  if(productList.length) renderProductEntry(productList);
 })();
+
 
 function openPlayer(row,v,vi){
   if(playerBox && playerBox.dataset.src===v.地址 && playerBox.style.display==="block"){
