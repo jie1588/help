@@ -942,10 +942,10 @@ function renderHome(list){
   homeSec.style.display="block";
   hideMainSections(true);
   const entryCfg=projectEntry();
-  const filterName=productFilter?((CONFIG.脚本[productFilter]||{}).名称||""):"";
-  const pageTitle=filterName?(filterName+" · 项目教程"):(entryCfg.标题||"项目教程库");
-  const pageSub=filterName?("这里只显示和"+filterName+"相关的项目教程，点开就能看图文和视频"):(entryCfg.简介||"精选项目教程，点开就能看图文和视频");
-  document.getElementById("t-pill").textContent=filterName?filterName:"项目教程库";
+  const pageTitle=entryCfg.标题||"项目教程库";
+  const pageSub=entryCfg.简介||"精选项目教程，点开就能看图文和视频";
+  /* 产品筛选首页仍然是“项目教程库”，不在顶部出现产品名；产品名只在产品教程页出现 */
+  document.getElementById("t-pill").textContent="项目教程库";
   document.getElementById("t-title").textContent=pageTitle;
   const sub=document.getElementById("t-sub"); sub.style.display=""; sub.textContent=pageSub;
   document.title=pageTitle;
