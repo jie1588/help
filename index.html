@@ -1048,10 +1048,10 @@ function bindVideoGuards(root){
     const v=box.querySelector("video"), hint=box.querySelector(".doc-video-hint"), fail=box.querySelector(".doc-video-fail");
     if(!v||!hint||!fail) return;
     const raw=v.getAttribute("src")||"";
-    /* GitHub 直连在部分网络下会失败，失败后自动切到加速线路 */
-    const sources=[raw].concat(/^https:\/\/github\.com\//i.test(raw)
-      ? PROXY_PREFIXES.filter(function(p){return !!p;}).map(function(p){return p+raw;})
-      : []);
+    /* GitHub 直连在部分网络下很慢或不可用，优先走加速线路，失败再回直连 */
+    const sources=/^https:\/\/github\.com\//i.test(raw)
+      ? PROXY_PREFIXES.filter(function(p){return !!p;}).map(function(p){return p+raw;}).concat([raw])
+      : [raw];
     let srcIdx=0, timer=0, progressTimer=0, lastProgress=Date.now();
     function clearTimer(){ if(timer){clearTimeout(timer);timer=0;} if(progressTimer){clearInterval(progressTimer);progressTimer=0;} }
     function hideHint(){ hint.style.display="none"; }
@@ -1094,13 +1094,10 @@ function bindVideoGuards(root){
       srcIdx=0; loadSrc(); showHint("正在重试，请稍等…");
       try{ v.play().catch(function(){}); }catch(e){}
     });
-    if(v.readyState<1) progressTimer=setInterval(function(){
-      if(v.readyState>=1){ clearInterval(progressTimer); progressTimer=0; return; }
-      if(Date.now()-lastProgress>12000){
-        if(srcIdx<sources.length-1){ srcIdx++; loadSrc(); showHint("当前线路较慢，正在切换备用线路…"); }
-        else{ showFail(); }
-      }
-    },2000);
+    if(v.readyState<1){
+      loadSrc();
+      showHint("视频加载中，网络较慢时请再等几秒…");
+    }
   });
 }
 function projectCardHtml(x,href){
