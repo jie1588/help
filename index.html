@@ -129,7 +129,7 @@
     border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;
     transition:background .15s,border-color .15s;}
   .proj-entry:hover{background:#fafbfc;border-color:#d0d3d9;}
-  .pe-cover{flex:0 0 104px;width:104px;height:66px;border-radius:7px;object-fit:cover;
+  .pe-cover{flex:0 0 150px;width:150px;height:63px;border-radius:7px;object-fit:cover;
     background:var(--blue-soft);display:flex;align-items:center;justify-content:center;overflow:hidden;}
   .pe-cover.pe-cover-default{background:var(--banner);}
   .pe-cover img{width:100%;height:100%;object-fit:cover;border-radius:7px;display:block;}
@@ -181,11 +181,14 @@
     .doc-h{font-size:16px;}
     .doc-p{font-size:14px;}
   }
+  @media (max-width:360px){
+    .pe-cover{flex-basis:120px;width:120px;height:50px;}
+  }
   @media (min-width:700px){
     .proj-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
     .proj-cover{flex-basis:72px;width:72px;height:72px;}
     .proj-title{font-size:14px;}
-    .pe-cover{flex-basis:120px;width:120px;height:76px;}
+    .pe-cover{flex-basis:170px;width:170px;height:72px;}
     .pe-title{font-size:15px;}
   }
   /* 系统全屏（桌面） */
@@ -1041,8 +1044,8 @@ function renderProductEntry(list){
   const sec=document.getElementById("proj-sec"),wrap=document.getElementById("proj-wrap"),head=document.getElementById("proj-head"),entryEl=document.getElementById("proj-entry");
   if(entryCfg.显示===false){ sec.style.display="none"; return; }
   sec.style.display="block"; head.style.display=""; wrap.innerHTML=""; entryEl.style.display="flex";
-  /* 入口封面只认后台“项目教程入口”自己设置的封面，不再借用第一个项目的封面，避免删了还显示 */
-  const coverSrc=entryCfg.封面||"";
+  /* 没有单独设置入口封面时，直接用首页横幅同款图做入口缩略图 */
+  const coverSrc=entryCfg.封面||"posters/entry-banner-default.png";
   const entryCover=coverSrc
     ? '<span class="pe-cover"><img src="'+esc(coverSrc)+'" alt=""></span>'
     : '<span class="pe-cover pe-cover-default">'+(ICO.doc||"")+'</span>';
