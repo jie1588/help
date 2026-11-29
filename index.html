@@ -543,11 +543,11 @@ if(params.get("preview")==="1"){
   }catch(e){}
 }
 const key=(params.get("s")||"").toLowerCase();
-const isCollection=params.get("c")==="1";
+const isCollection=params.get("c")==="1" || params.get("projects")==="1";
 const G=CONFIG.全局;
 const S=key?CONFIG.脚本[key]:(isCollection?{名称:"项目合集",标题:"项目教程合集",副标题:"点击查看所有项目教程",链接:[],图片:[],视频:[],常见问题:[],二维码:"",二维码说明:""}:null);
 
-/* 必须带对应教程的 ?s=，或使用独立项目合集 ?c=1；根地址和错误代号不给教程 */
+/* 必须带对应教程的 ?s=，或使用独立项目合集 ?projects=1；根地址和错误代号不给教程 */
 if(!S){
   document.title="请使用完整教程链接";
   const gate=document.querySelector(".wrap");
@@ -708,7 +708,7 @@ let projectDetail=false;
     entryEl.style.display="none";
     sec.style.display="block";
     const backHref=isCollection
-      ? "?c=1"+previewQS
+      ? "?projects=1"+previewQS
       : "?s="+encodeURIComponent(key)+"&plist=1"+previewQS;
     let h='<a class="proj-back" href="'+backHref+'">← 返回项目列表</a>';
     if(one.封面) h+='<div class="doc-block"><img class="doc-img" src="'+esc(one.封面)+'" alt="'+esc(one.标题)+'" loading="lazy"></div>';
@@ -782,7 +782,7 @@ let projectDetail=false;
         ? '<img class="proj-cover" src="'+esc(x.封面)+'" alt="" loading="lazy">'
         : '<div class="proj-cover proj-cover-empty">'+(ICO.doc||"")+'</div>';
       const href=isCollection
-        ? "?c=1&p="+encodeURIComponent(x.id)+previewQS
+        ? "?projects=1&p="+encodeURIComponent(x.id)+previewQS
         : "?s="+encodeURIComponent(key)+"&p="+encodeURIComponent(x.id)+previewQS;
       return '<a class="proj-card" href="'+href+'">'+
         cover+'<div class="proj-main"><div class="proj-title">'+esc(x.标题)+'</div><div class="proj-more">点击查看 ›</div></div></a>';
