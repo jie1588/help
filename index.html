@@ -426,9 +426,19 @@ const ARROW_SVG='<svg viewBox="0 0 24 24"><path d="M3.5 12h12.6" stroke="#3370ff
 function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
 const params=new URLSearchParams(location.search);
-const key=(params.get("s")||"xh").toLowerCase();
+const key=(params.get("s")||"").toLowerCase();
 const G=CONFIG.全局;
-const S=CONFIG.脚本[key]||CONFIG.脚本.xh;
+const S=key?CONFIG.脚本[key]:null;
+
+/* 必须带对应教程的 ?s= 才显示内容；根地址和错误代号不给教程 */
+if(!S){
+  document.title="请使用完整教程链接";
+  const gate=document.querySelector(".wrap");
+  gate.innerHTML='<div class="pill">教程入口</div><h1>请使用完整教程链接</h1><p class="sub">这个地址没有指定教程，请使用客户发给你的完整链接。</p>';
+  const cta=document.getElementById("cta-bar");
+  if(cta) cta.style.display="none";
+}
+if(S){
 const me=Object.assign({},G,S);
 me.链接=S.链接||G.链接;
 me.图片=S.图片||G.图片;
@@ -1015,6 +1025,7 @@ if(!qrInserted&&me.二维码&&visibleLinks.length){
     d.appendChild(s); d.appendChild(a); wrap.appendChild(d);
   });
 })();
+}
 </script>
 </body>
 </html>
