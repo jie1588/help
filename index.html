@@ -395,21 +395,6 @@ var _hmt = _hmt || [];
 <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
 <script>
-(function(){
-  try{
-    var KEY='tutorial_analytics_sid';
-    var sid=localStorage.getItem(KEY);
-    if(!sid){var arr=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(arr);sid=Array.prototype.map.call(arr,function(b){return b.toString(16).padStart(2,'0');}).join('');localStorage.setItem(KEY,sid);}
-    var page=location.pathname.indexOf('/view')===0?'/view':'/view';
-    var local=['127.0.0.1','localhost'].indexOf(location.hostname)>=0;
-    if(!local) return;
-    var start=Date.now(),left=false,timer;
-    function send(type,extra){try{var body=Object.assign({sid:sid,page:page,type:type,referrer:document.referrer||'',ua:navigator.userAgent||''},extra||{});fetch('/api/analytics/beat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}catch(e){}}
-    send('view');timer=setInterval(function(){send('beat')},30000);
-    function leave(){if(left)return;left=true;clearInterval(timer);send('leave',{durationSec:Math.round((Date.now()-start)/1000)})}
-    window.addEventListener('pagehide',leave);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leave()});
-  }catch(e){}
-})();
 /* ============================================================
    ★ 配置区：以后改东西只动这一段 ★
    ============================================================ */
