@@ -13,6 +13,16 @@
 <link rel="dns-prefetch" href="https://gh.chjina.com">
 <link rel="preconnect" href="https://ghfast.top" crossorigin>
 <link rel="dns-prefetch" href="https://ghfast.top">
+<!-- 百度统计：仅公开教程页加载；后台、提卡、代理页面不接入 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?bc0ce34f6130f458f67bf48cd90d10fc";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 <style>
   :root{
     --text:#1f2329; --text-2:#646a73; --text-3:#8f959e;
@@ -385,6 +395,21 @@
 <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
 <script>
+(function(){
+  try{
+    var KEY='tutorial_analytics_sid';
+    var sid=localStorage.getItem(KEY);
+    if(!sid){var arr=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(arr);sid=Array.prototype.map.call(arr,function(b){return b.toString(16).padStart(2,'0');}).join('');localStorage.setItem(KEY,sid);}
+    var page=location.pathname.indexOf('/view')===0?'/view':'/view';
+    var local=['127.0.0.1','localhost'].indexOf(location.hostname)>=0;
+    if(!local) return;
+    var start=Date.now(),left=false,timer;
+    function send(type,extra){try{var body=Object.assign({sid:sid,page:page,type:type,referrer:document.referrer||'',ua:navigator.userAgent||''},extra||{});fetch('/api/analytics/beat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}catch(e){}}
+    send('view');timer=setInterval(function(){send('beat')},30000);
+    function leave(){if(left)return;left=true;clearInterval(timer);send('leave',{durationSec:Math.round((Date.now()-start)/1000)})}
+    window.addEventListener('pagehide',leave);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leave()});
+  }catch(e){}
+})();
 /* ============================================================
    ★ 配置区：以后改东西只动这一段 ★
    ============================================================ */
@@ -630,6 +655,13 @@ const ICO={
 const ARROW_SVG='<svg viewBox="0 0 24 24"><path d="M3.5 12h12.6" stroke="#3370ff" stroke-width="2.3" stroke-linecap="round"/><path d="M12.6 5.2L20 12l-7.4 6.8z" fill="#3370ff"/></svg>';
 const SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.2 10.9l7.6-4.4M8.2 13.1l7.6 4.4"/></svg>';
 function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function safeUrl(u){
+  const v=String(u||"").trim();
+  if(!v)return "";
+  if(/^\s*(javascript|vbscript|file|data:text\/html):/i.test(v))return "#";
+  if(/^data:/i.test(v)&&!/^data:image\//i.test(v))return "#";
+  return esc(v);
+}
 let __siteToastTimer=0;
 function siteToast(msg){
   const el=document.getElementById("site-toast");
@@ -776,7 +808,7 @@ window.addEventListener("popstate",function(){
   const row=document.createElement("div");
   row.className="row";
   const cover=v.封面
-    ? '<img class="row-cover" src="'+esc(v.封面)+'" alt="" loading="lazy">'
+    ? '<img class="row-cover" src="'+safeUrl(v.封面)+'" alt="" loading="lazy">'
     : '<div class="row-cover row-cover-empty">'+PLAY_SVG+'</div>';
   const tag=v.标签 ? '<span class="row-tag">'+esc(v.标签)+'</span>' : '';
   row.innerHTML=cover+
@@ -845,7 +877,7 @@ function hideMainSections(includeFoot){
   if(cta){ cta.style.display="none"; cta.innerHTML=""; }
 }
 function projectVideoBlock(b,one){
-  return '<div class="doc-block"><div class="doc-video-box"><video class="doc-video" controls playsinline preload="metadata" src="'+esc(b.地址)+'"></video>'+
+  return '<div class="doc-block"><div class="doc-video-box"><video class="doc-video" controls playsinline preload="metadata" src="'+safeUrl(b.地址)+'"></video>'+
     '<div class="doc-video-hint">视频加载中，网络较慢时请再等几秒…</div>'+
     '<div class="doc-video-fail"><div>视频加载失败，可能是网络慢或服务器延迟。<br>请稍等后重试，或切换到手机流量再试。</div><button type="button">重试</button></div></div>'+
     (b.说明?'<div class="doc-cap">'+esc(b.说明)+'</div>':'')+'</div>';
@@ -909,7 +941,7 @@ function bindVideoGuards(root){
 }
 function projectCardHtml(x,href){
   const cover=x.封面
-    ? '<img src="'+esc(x.封面)+'" alt="'+esc(x.标题)+'" loading="lazy">'
+    ? '<img src="'+safeUrl(x.封面)+'" alt="'+esc(x.标题)+'" loading="lazy">'
     : '<div class="hc-empty">'+(ICO.doc||"")+'</div>';
   return '<div class="home-card-wrap"><a class="home-card" href="'+href+'">'+
     '<div class="hc-cover">'+cover+'</div>'+
@@ -982,7 +1014,7 @@ function renderDetail(one,backHref,backLabel){
   document.title=one.标题+" · 项目教程库";
   let h='<div class="proj-topbar"><a class="proj-back" href="'+esc(backHref)+'">← '+esc(backLabel)+'</a>'+
     '<button class="share-btn" type="button" data-share="'+esc(one.id)+'" aria-label="分享'+esc(one.标题)+'">'+SHARE_SVG+'<span>分享</span></button></div>';
-  if(one.封面) h+='<img class="doc-cover" src="'+esc(one.封面)+'" alt="'+esc(one.标题)+'" loading="lazy">';
+  if(one.封面) h+='<img class="doc-cover" src="'+safeUrl(one.封面)+'" alt="'+esc(one.标题)+'" loading="lazy">';
   const blocks=Array.isArray(one.块)?one.块:[];
   blocks.forEach(function(b){
     if(!b||b.显示===false) return;
@@ -994,7 +1026,7 @@ function renderDetail(one,backHref,backLabel){
         : '<div class="doc-p">'+esc(t)+'</div>')+'</div>';
     }else if(b.类型==="图片"){
       if(!b.地址) return;
-      h+='<div class="doc-block"><img class="doc-img" src="'+esc(b.地址)+'" alt="'+esc(b.说明||one.标题)+'" loading="lazy">'+
+      h+='<div class="doc-block"><img class="doc-img" src="'+safeUrl(b.地址)+'" alt="'+esc(b.说明||one.标题)+'" loading="lazy">'+
         (b.说明?'<div class="doc-cap">'+esc(b.说明)+'</div>':'')+'</div>';
     }else if(b.类型==="视频"){
       if(!b.地址) return;
@@ -1048,7 +1080,7 @@ function renderProductEntry(list){
   /* 没有单独设置入口封面时，用横幅裁出来的大字号入口图 */
   const coverSrc=entryCfg.封面||"posters/entry-banner-large.png";
   const entryCover=coverSrc
-    ? '<span class="pe-cover"><img src="'+esc(coverSrc)+'" alt=""></span>'
+    ? '<span class="pe-cover"><img src="'+safeUrl(coverSrc)+'" alt=""></span>'
     : '<span class="pe-cover pe-cover-default">'+(ICO.doc||"")+'</span>';
   /* 点“项目教程库”直接进首页（带蓝色横幅）；进的是当前产品的筛选首页 */
   entryEl.href=HOME_PATH+"?product="+encodeURIComponent(key)+(params.get("preview")==="1"?"&preview=1":"");
@@ -1116,7 +1148,7 @@ function openPlayer(row,v,vi){
   const box=document.createElement("div");
   box.className="player-box";
   box.style.display="block";
-  box.dataset.src=v.地址;
+  box.dataset.src=safeUrl(v.地址);
 
   const video=document.createElement("video");
   video.playsInline=true;
@@ -1511,7 +1543,7 @@ if(me.图片&&me.图片.length){
   me.图片.forEach(function(it){
     const card=document.createElement("div");
     card.className="img-card";
-    card.innerHTML='<img src="'+esc(it.文件)+'" alt="'+esc(it.说明||"")+'" loading="lazy">'+
+    card.innerHTML='<img src="'+safeUrl(it.文件)+'" alt="'+esc(it.说明||"")+'" loading="lazy">'+
       '<div class="cap">'+esc(it.说明||"")+'</div>';
     iw.appendChild(card);
   });
@@ -1539,7 +1571,7 @@ visibleLinks.forEach(function(l,idx){
   const type=linkTypeOf(l,idx);
   const a=document.createElement("a");
   a.className="link-card";
-  a.href=l.地址; a.target="_blank"; a.rel="noopener noreferrer";
+  a.href=safeUrl(l.地址)||"#"; a.target="_blank"; a.rel="noopener noreferrer";
   a.innerHTML='<span class="lk-ico">'+linkIconOf(l,type,idx)+'</span>'+
     '<div class="lk-body"><div class="lk-t"><span class="lk-type">'+esc(type)+'</span>'+esc(l.名称)+'</div><div class="lk-d">'+esc(l.说明)+'</div></div>'+
     '<div class="arrow">'+ARROW_SVG+'</div>';
@@ -1548,7 +1580,7 @@ visibleLinks.forEach(function(l,idx){
     qrInserted=true;
     const qb=document.createElement("div");
     qb.className="qr-block";
-    qb.innerHTML='<img class="qr-img" src="'+esc(me.二维码)+'" alt="'+esc(me.名称)+'下载二维码">'+
+    qb.innerHTML='<img class="qr-img" src="'+safeUrl(me.二维码)+'" alt="'+esc(me.名称)+'下载二维码">'+
       '<div class="qr-note">'+esc(me.二维码说明||"注：浏览器扫码下载")+'</div>';
     lw.appendChild(qb);
   }
@@ -1556,7 +1588,7 @@ visibleLinks.forEach(function(l,idx){
 if(!qrInserted&&me.二维码&&visibleLinks.length){
   const qb=document.createElement("div");
   qb.className="qr-block";
-  qb.innerHTML='<img class="qr-img" src="'+esc(me.二维码)+'" alt="'+esc(me.名称)+'二维码">'+
+  qb.innerHTML='<img class="qr-img" src="'+safeUrl(me.二维码)+'" alt="'+esc(me.名称)+'二维码">'+
     '<div class="qr-note">'+esc(me.二维码说明||"注：浏览器扫码下载")+'</div>';
   lw.appendChild(qb);
 }
@@ -1572,13 +1604,13 @@ if(!qrInserted&&me.二维码&&visibleLinks.length){
   if(!buy||!dl) bar.classList.add("only-one");
   if(buy){
     const a=document.createElement("a");
-    a.className="cta-buy"; a.href=buy.地址; a.target="_blank"; a.rel="noopener noreferrer";
+    a.className="cta-buy"; a.href=safeUrl(buy.地址)||"#"; a.target="_blank"; a.rel="noopener noreferrer";
     a.textContent="立即购卡";
     bar.appendChild(a);
   }
   if(dl){
     const a=document.createElement("a");
-    a.className="cta-dl"; a.href=dl.地址; a.target="_blank"; a.rel="noopener noreferrer";
+    a.className="cta-dl"; a.href=safeUrl(dl.地址)||"#"; a.target="_blank"; a.rel="noopener noreferrer";
     a.textContent="下载软件";
     bar.appendChild(a);
   }
