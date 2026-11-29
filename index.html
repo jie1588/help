@@ -30,11 +30,6 @@
   .tip{background:var(--bg-2);border-radius:8px;padding:10px 14px;margin:0 0 24px;font-size:13px;
     line-height:1.55;border-left:3px solid var(--blue);}
   .h2{font-size:15px;font-weight:600;margin:26px 0 10px;color:var(--text-2);letter-spacing:.5px;}
-  .prod-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;}
-  .prod-nav a{font-size:13px;color:#4b5563;text-decoration:none;padding:6px 12px;border:1px solid #e5e6eb;
-    border-radius:999px;background:#fff;transition:background .15s,border-color .15s,color .15s;}
-  .prod-nav a:hover{background:#fafbfc;border-color:#cbd2dc;}
-  .prod-nav a.active{background:var(--blue-soft);border-color:#c9d9ff;color:var(--blue);font-weight:600;}
   .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
     border-radius:8px;margin-bottom:8px;cursor:pointer;transition:background .15s,border-color .15s;background:#fff;}
   .row-cover{flex:0 0 96px;width:96px;aspect-ratio:16/9;border-radius:6px;object-fit:cover;background:var(--bg-2);display:block;}
@@ -141,8 +136,6 @@
     .img-card{width:calc(50% - 7px);}
     .timetxt{font-size:11px;}
     .tip{font-size:12px;padding:9px 12px;}
-    .prod-nav{gap:7px;margin-bottom:18px;}
-    .prod-nav a{padding:5px 10px;font-size:12px;}
   }
   .cta-bar{display:none;}
   @media (max-width:640px){
@@ -165,7 +158,6 @@
   <h1 id="t-title"></h1>
   <p class="sub" id="t-sub"></p>
   <div class="tip" id="t-tip"></div>
-  <nav class="prod-nav" id="prod-nav" aria-label="切换产品"></nav>
 
   <div class="h2" id="v-head">视频教程</div>
   <div id="sec-wrap"></div>
@@ -454,19 +446,6 @@ if(me.更新说明){
   notice.style.display="block";
 }
 document.title=me.标题;
-
-/* 顶部产品切换：五个产品互相可跳，不改变原有 ?s= 链接 */
-(function renderProdNav(){
-  const nav=document.getElementById("prod-nav");
-  Object.keys(CONFIG.脚本).forEach(function(code){
-    const p=CONFIG.脚本[code];
-    const a=document.createElement("a");
-    a.href="?s="+encodeURIComponent(code);
-    a.textContent=p.名称||code;
-    if(code===key) a.className="active";
-    nav.appendChild(a);
-  });
-})();
 
 /* 地址密文，运行时解密 */
 function _d(s){
