@@ -123,23 +123,35 @@
   .qr-block .qr-img{width:100%;display:block;background:#fff;}
   .qr-block .qr-note{font-size:13px;color:var(--text-3);margin-top:10px;}
   .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--text-3);}
-  /* 项目教程：横向长条卡片，节省纵向空间，点进去看详情 */
-  .proj-grid{display:grid;grid-template-columns:1fr;gap:9px;}
-  .proj-card{display:flex;flex-direction:row;align-items:center;gap:12px;text-decoration:none;color:var(--text);
-    border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;overflow:hidden;
+  /* 项目教程：首页一个长条入口，点进去才是项目网格 */
+  .proj-entry{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);
+    border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;
+    transition:background .15s,border-color .15s;}
+  .proj-entry:hover{background:#fafbfc;border-color:#d0d3d9;}
+  .pe-cover{flex:0 0 104px;width:104px;height:66px;border-radius:7px;object-fit:cover;
+    background:var(--blue-soft);display:flex;align-items:center;justify-content:center;}
+  .pe-cover img{width:100%;height:100%;object-fit:cover;border-radius:7px;display:block;}
+  .pe-cover svg{width:22px;height:22px;fill:var(--blue);}
+  .pe-main{flex:1 1 auto;min-width:0;}
+  .pe-title{font-size:14px;font-weight:600;line-height:1.45;display:block;}
+  .pe-sub{font-size:12px;color:var(--blue);margin-top:3px;display:block;}
+  .pe-arrow{display:flex;align-items:center;flex:0 0 auto;}
+  .pe-arrow svg{width:20px;height:20px;display:block;}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .proj-card{display:flex;flex-direction:row;align-items:center;gap:8px;text-decoration:none;color:var(--text);
+    border:1px solid var(--line);border-radius:10px;padding:7px;background:#fff;overflow:hidden;
     transition:background .15s,border-color .15s;}
   .proj-card:hover{background:#fafbfc;border-color:#d0d3d9;}
-  .proj-cover{flex:0 0 104px;width:104px;height:66px;aspect-ratio:auto;border-radius:7px;object-fit:cover;
+  .proj-cover{flex:0 0 58px;width:58px;height:58px;aspect-ratio:auto;border-radius:7px;object-fit:cover;
     background:var(--bg-2);display:block;}
   .proj-cover-empty{display:flex;align-items:center;justify-content:center;background:var(--blue-soft);}
   .proj-cover-empty svg{width:22px;height:22px;fill:var(--blue);}
   .proj-main{flex:1 1 auto;min-width:0;padding:0;}
-  .proj-title{font-size:14px;font-weight:600;line-height:1.45;display:-webkit-box;
+  .proj-title{font-size:13px;font-weight:600;line-height:1.35;display:-webkit-box;
     -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .proj-desc{display:none;}
-  .proj-arrow{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;}
-  .proj-arrow svg{width:20px;height:20px;display:block;}
-  .proj-more{font-size:11px;color:var(--blue);margin-top:3px;font-weight:500;}
+  .proj-more{font-size:10px;color:var(--blue);margin-top:3px;}
+  .proj-arrow{display:none;}
   .proj-detail{background:#fff;}
   .proj-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--blue);
     text-decoration:none;margin:2px 0 18px;padding:4px 0;}
@@ -166,9 +178,11 @@
     .doc-p{font-size:14px;}
   }
   @media (min-width:700px){
-    .proj-grid{grid-template-columns:1fr;gap:10px;}
-    .proj-cover{flex-basis:120px;width:120px;height:76px;}
-    .proj-title{font-size:15px;}
+    .proj-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+    .proj-cover{flex-basis:72px;width:72px;height:72px;}
+    .proj-title{font-size:14px;}
+    .pe-cover{flex-basis:120px;width:120px;height:76px;}
+    .pe-title{font-size:15px;}
   }
   /* 系统全屏（桌面） */
   .player-box:fullscreen{border:none;border-radius:0;}
@@ -211,6 +225,7 @@
 
   <div id="proj-sec" style="display:none">
     <div class="h2" id="proj-head">项目教程</div>
+    <a id="proj-entry" class="proj-entry" style="display:none"></a>
     <div id="proj-wrap"></div>
   </div>
 
@@ -245,52 +260,13 @@ const CONFIG = {
     页脚: "本页内容仅供购买用户参考使用。",
     二维码说明: "注：浏览器扫码下载",
     显示底部操作条: true,
-    项目教程: [
-      {
-        id: "pmx206er1pw",
-        标题: "新项目教程",
-        简介: "",
-        封面: "",
-        显示: true,
-        显示产品: [
-          "jj"
-        ],
-        块: [
-          {
-            类型: "文字",
-            样式: "标题",
-            内容: "项目介绍"
-          },
-          {
-            类型: "文字",
-            样式: "正文",
-            内容: "在这里写操作步骤…"
-          }
-        ]
-      },
-      {
-        id: "pmx2079d5hw",
-        标题: "新项目教程",
-        简介: "",
-        封面: "",
-        显示: true,
-        显示产品: [
-          "xh"
-        ],
-        块: [
-          {
-            类型: "文字",
-            样式: "标题",
-            内容: "项目介绍"
-          },
-          {
-            类型: "文字",
-            样式: "正文",
-            内容: "在这里写操作步骤…"
-          }
-        ]
-      }
-    ],
+    项目教程入口: {
+      标题: "项目教程合集",
+      显示: true,
+      封面: "",
+      简介: "点击查看其他项目"
+    },
+    项目教程: [],
     常见问题: [
       {
         问题: "先看蓝牙教程还是无障碍教程？",
@@ -655,10 +631,14 @@ let projectDetail=false;
     return products.indexOf(key)>=0;
   });
   if(!list.length) return;
+  const entryCfg=Object.assign({标题:"项目教程合集",简介:"点击查看其他项目",封面:"",显示:true},CONFIG.全局.项目教程入口||{});
+  if(entryCfg.显示===false) return;
   const sec=document.getElementById("proj-sec");
   const wrap=document.getElementById("proj-wrap");
   const head=document.getElementById("proj-head");
+  const entryEl=document.getElementById("proj-entry");
   const pkey=(params.get("p")||"").trim();
+  const isList=params.get("plist")==="1";
   const previewQS=params.get("preview")==="1"?"&preview=1":"";
   const one=pkey?list.find(function(x){return x.id===pkey;}):null;
 
@@ -675,8 +655,9 @@ let projectDetail=false;
     sub.textContent=one.简介||"";
     document.title=one.标题;
     head.style.display="none";
+    entryEl.style.display="none";
     sec.style.display="block";
-    let h='<a class="proj-back" href="?s='+encodeURIComponent(key)+previewQS+'">← 返回项目教程</a>';
+    let h='<a class="proj-back" href="?s='+encodeURIComponent(key)+'&plist=1'+previewQS+'">← 返回项目列表</a>';
     if(one.封面) h+='<div class="doc-block"><img class="doc-img" src="'+esc(one.封面)+'" alt="'+esc(one.标题)+'" loading="lazy"></div>';
     const blocks=Array.isArray(one.块)?one.块:[];
     blocks.forEach(function(b){
@@ -728,22 +709,48 @@ let projectDetail=false;
     return;
   }
 
+  if(isList){
+    /* 项目列表页：只显示项目网格，每排 2 个（手机）/3 个（桌面） */
+    projectDetail=true;
+    ["v-head","sec-wrap","img-sec","l-head","link-wrap","faq-sec","t-notice","t-tip"].forEach(function(id){
+      const el=document.getElementById(id); if(el) el.style.display="none";
+    });
+    const cta=document.getElementById("cta-bar"); if(cta){cta.style.display="none";cta.innerHTML="";}
+    document.getElementById("t-title").textContent="项目教程";
+    const sub=document.getElementById("t-sub");
+    sub.style.display=""; sub.textContent="共 "+list.length+" 个项目，点击查看完整内容";
+    document.title="项目教程";
+    sec.style.display="block";
+    head.style.display="none";
+    entryEl.style.display="none";
+    const cards=list.map(function(x){
+      const cover=x.封面
+        ? '<img class="proj-cover" src="'+esc(x.封面)+'" alt="" loading="lazy">'
+        : '<div class="proj-cover proj-cover-empty">'+(ICO.doc||"")+'</div>';
+      return '<a class="proj-card" href="?s='+encodeURIComponent(key)+'&p='+encodeURIComponent(x.id)+previewQS+'">'+
+        cover+'<div class="proj-main"><div class="proj-title">'+esc(x.标题)+'</div><div class="proj-more">点击查看 ›</div></div></a>';
+    }).join("");
+    wrap.innerHTML='<a class="proj-back" href="?s='+encodeURIComponent(key)+previewQS+'">← 返回教程首页</a>'+
+      '<div class="proj-grid">'+cards+'</div>';
+    return;
+  }
+
+  /* 教程首页：只显示一个长条入口，点进去才是项目列表 */
   sec.style.display="block";
   head.style.display="";
-  const cards=list.map(function(x){
-    const cover=x.封面
-      ? '<img class="proj-cover" src="'+esc(x.封面)+'" alt="" loading="lazy">'
-      : '<div class="proj-cover proj-cover-empty">'+(ICO.doc||"")+'</div>';
-    return '<a class="proj-card" href="?s='+encodeURIComponent(key)+'&p='+encodeURIComponent(x.id)+previewQS+'">'+
-      cover+'<div class="proj-main"><div class="proj-title">'+esc(x.标题)+'</div>'+
-      '<div class="proj-more">点击查看完整教程 ›</div>'+
-      (x.简介?'<div class="proj-desc">'+esc(x.简介)+'</div>':'')+'</div>'+
-      '<span class="proj-arrow">'+ARROW_SVG+'</span></a>';
-  }).join("");
-  wrap.innerHTML='<div class="proj-grid">'+cards+'</div>';
-  /* 详情模式下底部固定条会被隐藏；列表模式按后台开关显示 */
+  wrap.innerHTML="";
+  entryEl.style.display="flex";
+  const coverSrc=entryCfg.封面||list[0].封面||"";
+  const entryCover=coverSrc
+    ? '<span class="pe-cover"><img src="'+esc(coverSrc)+'" alt=""></span>'
+    : '<span class="pe-cover">'+(ICO.doc||"")+'</span>';
+  entryEl.href="?s="+encodeURIComponent(key)+"&plist=1"+previewQS;
+  entryEl.innerHTML=entryCover+'<span class="pe-main"><span class="pe-title">'+esc(entryCfg.标题||"项目教程合集")+'</span>'+
+    '<span class="pe-sub">'+esc(entryCfg.简介||"点击查看其他项目")+' · 共 '+list.length+' 个</span></span>'+
+    '<span class="pe-arrow">'+ARROW_SVG+'</span>';
+  /* 首页按后台开关显示底部固定条 */
   const cta=document.getElementById("cta-bar");
-  if(cta && !projectDetail){
+  if(cta){
     if(CONFIG.全局.显示底部操作条===false) cta.style.display="none";
     else cta.style.display="";
   }
