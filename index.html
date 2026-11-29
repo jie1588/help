@@ -123,21 +123,23 @@
   .qr-block .qr-img{width:100%;display:block;background:#fff;}
   .qr-block .qr-note{font-size:13px;color:var(--text-3);margin-top:10px;}
   .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--text-3);}
-  /* 项目教程：两列方块卡片，点进去看详情 */
-  .proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-  .proj-card{display:flex;flex-direction:column;text-decoration:none;color:var(--text);
-    border:1px solid var(--line);border-radius:10px;padding:0;background:#fff;overflow:hidden;
-    transition:background .15s,border-color .15s,transform .15s;}
+  /* 项目教程：横向长条卡片，节省纵向空间，点进去看详情 */
+  .proj-grid{display:grid;grid-template-columns:1fr;gap:9px;}
+  .proj-card{display:flex;flex-direction:row;align-items:center;gap:12px;text-decoration:none;color:var(--text);
+    border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;overflow:hidden;
+    transition:background .15s,border-color .15s;}
   .proj-card:hover{background:#fafbfc;border-color:#d0d3d9;}
-  .proj-cover{width:100%;aspect-ratio:1/1;border-radius:0;object-fit:cover;
+  .proj-cover{flex:0 0 104px;width:104px;height:66px;aspect-ratio:auto;border-radius:7px;object-fit:cover;
     background:var(--bg-2);display:block;}
   .proj-cover-empty{display:flex;align-items:center;justify-content:center;background:var(--blue-soft);}
-  .proj-cover-empty svg{width:28px;height:28px;fill:var(--blue);}
-  .proj-main{flex:1 1 auto;min-width:0;padding:8px 9px 10px;}
-  .proj-title{font-size:14px;font-weight:600;line-height:1.4;display:-webkit-box;
+  .proj-cover-empty svg{width:22px;height:22px;fill:var(--blue);}
+  .proj-main{flex:1 1 auto;min-width:0;padding:0;}
+  .proj-title{font-size:14px;font-weight:600;line-height:1.45;display:-webkit-box;
     -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .proj-desc{display:none;}
-  .proj-arrow{display:none;}
+  .proj-arrow{display:flex;align-items:center;margin-left:auto;flex:0 0 auto;}
+  .proj-arrow svg{width:20px;height:20px;display:block;}
+  .proj-more{font-size:11px;color:var(--blue);margin-top:3px;font-weight:500;}
   .proj-detail{background:#fff;}
   .proj-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--blue);
     text-decoration:none;margin:2px 0 18px;padding:4px 0;}
@@ -164,7 +166,8 @@
     .doc-p{font-size:14px;}
   }
   @media (min-width:700px){
-    .proj-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+    .proj-grid{grid-template-columns:1fr;gap:10px;}
+    .proj-cover{flex-basis:120px;width:120px;height:76px;}
     .proj-title{font-size:15px;}
   }
   /* 系统全屏（桌面） */
@@ -242,34 +245,7 @@ const CONFIG = {
     页脚: "本页内容仅供购买用户参考使用。",
     二维码说明: "注：浏览器扫码下载",
     显示底部操作条: true,
-    项目教程: [
-      {
-        id: "pmx1yz0w1ya",
-        标题: "新项目教程",
-        简介: "",
-        封面: "",
-        显示: true,
-        显示产品: [
-          "xh",
-          "tx",
-          "jj",
-          "lbt",
-          "fqy"
-        ],
-        块: [
-          {
-            类型: "文字",
-            样式: "标题",
-            内容: "项目介绍"
-          },
-          {
-            类型: "文字",
-            样式: "正文",
-            内容: "在这里写操作步骤…"
-          }
-        ]
-      }
-    ],
+    项目教程: [],
     常见问题: [
       {
         问题: "先看蓝牙教程还是无障碍教程？",
@@ -621,7 +597,7 @@ window.addEventListener("popstate",function(){
 /* 项目教程：默认不显示；后台添加且开启“前台显示”后才出现 */
 let projectDetail=false;
 (function renderProjects(){
-  const allGlobal=Array.isArray(CONFIG.全局.项目教程)?CONFIG.全局.项目教程:[];
+  const allGlobal=Array.isArray((CONFIG.全局||{}).项目教程)?CONFIG.全局.项目教程:[];
   const legacy=Array.isArray(me.项目教程)?me.项目教程.map(function(pr){return Object.assign({},pr,{显示产品:[key]});}):[];
   const seen={};
   const merged=allGlobal.concat(legacy).filter(function(x){
@@ -715,6 +691,7 @@ let projectDetail=false;
       : '<div class="proj-cover proj-cover-empty">'+(ICO.doc||"")+'</div>';
     return '<a class="proj-card" href="?s='+encodeURIComponent(key)+'&p='+encodeURIComponent(x.id)+previewQS+'">'+
       cover+'<div class="proj-main"><div class="proj-title">'+esc(x.标题)+'</div>'+
+      '<div class="proj-more">点击查看完整教程 ›</div>'+
       (x.简介?'<div class="proj-desc">'+esc(x.简介)+'</div>':'')+'</div>'+
       '<span class="proj-arrow">'+ARROW_SVG+'</span></a>';
   }).join("");
