@@ -958,10 +958,21 @@ function bindShare(scope){
     });
   });
 }
+function baiduTrackEvent(category, action, label, value){
+  try{
+    if(typeof _hmt==='undefined'||!Array.isArray(_hmt)) return;
+    _hmt.push(['_trackEvent',String(category||''),String(action||''),String(label||''),value||0]);
+  }catch(e){}
+}
+function baiduProjectView(one){
+  if(!one) return;
+  baiduTrackEvent('项目教程','打开项目',String(one.id||'')+'|'+String(one.标题||'').slice(0,30),1);
+}
 function shareProject(id){
   const pr=collectProjects(true).find(function(x){return x.id===id;});
   const url="https://ouo888.top/?p="+encodeURIComponent(id);
   const payload={title:(pr?pr.标题:"项目教程")+" · 项目教程库",text:(pr&&pr.简介)||"项目教程，点开就能看图文和视频",url:url};
+  baiduTrackEvent('项目教程','分享项目',String(id||'')+'|'+String((pr&&pr.标题)||'').slice(0,30),1);
   const mobileShare=navigator.share&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"");
   if(mobileShare){
     navigator.share(payload).catch(function(err){
@@ -1012,6 +1023,7 @@ function renderDetail(one,backHref,backLabel){
   document.getElementById("t-title").textContent=one.标题;
   const sub=document.getElementById("t-sub"); sub.style.display=""; sub.textContent=one.简介||"";
   document.title=one.标题+" · 项目教程库";
+  baiduProjectView(one);
   let h='<div class="proj-topbar"><a class="proj-back" href="'+esc(backHref)+'">← '+esc(backLabel)+'</a>'+
     '<button class="share-btn" type="button" data-share="'+esc(one.id)+'" aria-label="分享'+esc(one.标题)+'">'+SHARE_SVG+'<span>分享</span></button></div>';
   if(one.封面) h+='<img class="doc-cover" src="'+safeUrl(one.封面)+'" alt="'+esc(one.标题)+'" loading="lazy">';
