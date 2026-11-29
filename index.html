@@ -390,36 +390,7 @@ const CONFIG = {
     页脚: "本页内容仅供购买用户参考使用。",
     二维码说明: "注：浏览器扫码下载",
     显示底部操作条: true,
-    项目教程入口: {
-      标题: "项目教程库",
-      简介: "精选项目教程，点开就能看图文和视频",
-      封面: "",
-      显示: true
-    },
-    项目教程: [
-      {
-        id: "pmx258kh9wy",
-        标题: "未命名项目",
-        简介: "",
-        封面: "",
-        显示: true,
-        显示产品: [
-          "xh"
-        ],
-        块: [
-          {
-            类型: "文字",
-            样式: "标题",
-            内容: "项目介绍"
-          },
-          {
-            类型: "文字",
-            样式: "正文",
-            内容: "在这里写操作步骤…"
-          }
-        ]
-      }
-    ],
+    项目教程: [],
     常见问题: [
       {
         问题: "先看蓝牙教程还是无障碍教程？",
@@ -682,23 +653,36 @@ function legacyCopy(text){
 }
 
 const params=new URLSearchParams(location.search);
-/* 后台“预览当前产品”会带 preview=1，并先把未保存的编辑放进 localStorage。
-   这样取消勾选“前台显示”后，预览也能立刻反映，不必先保存。 */
-if(params.get("preview")==="1"){
+/* 本地预览路径是 /view，线上是 /；首页链接统一用当前路径，避免本地预览跳到后台首页 */
+const HOME_PATH=location.pathname||"/";
+/* 项目数据统一来自 data/projects.json：首页、产品页、详情、后台预览都读这一份。
+   后台保存时先写 JSON，再刷新预览，不再用 localStorage 复制一份配置。 */
+const PROJECTS_URL="./data/projects.json";
+const DEFAULT_ENTRY={标题:"项目教程库",简介:"精选项目教程，点开就能看图文和视频",封面:"",显示:true};
+const PROJECTS_DATA={loaded:false,version:"",entry:null,projects:[]};
+function projectEntry(){
+  const raw=(PROJECTS_DATA.loaded?PROJECTS_DATA.entry:(CONFIG.全局&&CONFIG.全局.项目教程入口))||{};
+  return Object.assign({},DEFAULT_ENTRY,raw);
+}
+async function loadProjectData(){
   try{
-    const raw=localStorage.getItem("__tut_preview__");
-    if(raw){
-      const box=JSON.parse(raw);
-      if(box && box.config && box.config.全局 && box.config.脚本 && (!box.t || Date.now()-box.t<600000)){
-        Object.keys(CONFIG).forEach(function(k){ delete CONFIG[k]; });
-        Object.assign(CONFIG,box.config);
-      }
-    }
-  }catch(e){}
+    const r=await fetch(PROJECTS_URL+"?v="+Date.now(),{cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    PROJECTS_DATA.projects=Array.isArray(d.projects)?d.projects:[];
+    PROJECTS_DATA.entry=d.entry||{};
+    PROJECTS_DATA.version=d.version||"";
+    PROJECTS_DATA.loaded=true;
+  }catch(e){
+    /* 读取失败时退回 index.html 里的旧配置，至少不让页面白屏 */
+    PROJECTS_DATA.loaded=false;
+  }
 }
 const key=(params.get("s")||"").toLowerCase();
+const productParam=(params.get("product")||"").toLowerCase();
+const productFilter=(!key && productParam && CONFIG.脚本[productParam])?productParam:"";
 /* 根网址（无 s 参数）直接进入项目教程首页；?projects=1 / ?c=1 继续兼容为首页。
-   ?p=项目ID 可直接打开项目详情，不再要求先带 ?s=。 */
+   ?product=产品代号 是首页 + 产品筛选；?p=项目ID 可直接打开项目详情。 */
 const isHome=!key;
 const isCollection=isHome;
 const G=CONFIG.全局;
@@ -808,6 +792,10 @@ const projectPageWrap=document.getElementById("page-wrap");
 const homeSec=document.getElementById("home-sec");
 
 function collectProjects(all){
+  /* 统一数据源生效后只认 data/projects.json，避免再和 index.html 里的旧数组混在一起 */
+  if(PROJECTS_DATA.loaded){
+    return (PROJECTS_DATA.projects||[]).map(function(pr){ return Object.assign({},pr); });
+  }
   const seen={},out=[];
   function add(pr,extraProducts){
     if(!pr||!pr.id||seen[pr.id]) return;
@@ -833,8 +821,9 @@ function collectProjects(all){
   return out;
 }
 function isPublished(pr){
-  return !!pr && pr.显示!==false && String(pr.标题||"").trim() &&
-    Array.isArray(pr.显示产品) && pr.显示产品.length>0;
+  /* “前台显示”开关就是唯一总开关：勾上就上首页，不勾产品也能显示；
+     产品勾选只决定它是否出现在对应产品页，不再把项目变成草稿。 */
+  return !!pr && pr.显示!==false && String(pr.标题||"").trim();
 }
 function setPageMode(mode){
   projectPageWrap.classList.remove("home","home-mode","detail");
@@ -949,14 +938,17 @@ function renderHome(list){
   setPageMode("home");
   homeSec.style.display="block";
   hideMainSections(true);
-  const entryCfg=Object.assign({标题:"项目教程库",简介:"精选项目教程，点开就能看图文和视频",封面:"",显示:true},CONFIG.全局.项目教程入口||{});
-  document.getElementById("t-pill").textContent="项目教程库";
-  document.getElementById("t-title").textContent=entryCfg.标题||"项目教程库";
-  const sub=document.getElementById("t-sub"); sub.style.display=""; sub.textContent=entryCfg.简介||"";
-  document.title=entryCfg.标题||"项目教程库";
+  const entryCfg=projectEntry();
+  const filterName=productFilter?((CONFIG.脚本[productFilter]||{}).名称||""):"";
+  const pageTitle=filterName?(filterName+" · 项目教程"):(entryCfg.标题||"项目教程库");
+  const pageSub=filterName?("这里只显示和"+filterName+"相关的项目教程，点开就能看图文和视频"):(entryCfg.简介||"精选项目教程，点开就能看图文和视频");
+  document.getElementById("t-pill").textContent=filterName?filterName:"项目教程库";
+  document.getElementById("t-title").textContent=pageTitle;
+  const sub=document.getElementById("t-sub"); sub.style.display=""; sub.textContent=pageSub;
+  document.title=pageTitle;
   const hbTitle=document.getElementById("hb-title"), hbSub=document.getElementById("hb-sub"), hbBg=document.getElementById("hb-bg");
-  hbTitle.textContent=entryCfg.标题||"项目教程库";
-  hbSub.textContent=entryCfg.简介||"精选项目教程，点开就能看图文和视频";
+  hbTitle.textContent=pageTitle;
+  hbSub.textContent=pageSub;
   hbBg.style.backgroundImage=entryCfg.封面?'url("'+String(entryCfg.封面).replace(/"/g,"%22")+'")':"none";
   document.getElementById("home-count").textContent=list.length?("共 "+list.length+" 个项目"):"持续更新";
   const grid=document.getElementById("home-grid"), empty=document.getElementById("home-empty");
@@ -1042,15 +1034,17 @@ function renderProductEntry(list){
   projectDetail=false;
   setPageMode("none");
   homeSec.style.display="none";
-  const entryCfg=Object.assign({标题:"项目教程库",简介:"点击查看其他项目",封面:"",显示:true},CONFIG.全局.项目教程入口||{});
+  const entryCfg=projectEntry();
   const sec=document.getElementById("proj-sec"),wrap=document.getElementById("proj-wrap"),head=document.getElementById("proj-head"),entryEl=document.getElementById("proj-entry");
   if(entryCfg.显示===false){ sec.style.display="none"; return; }
   sec.style.display="block"; head.style.display=""; wrap.innerHTML=""; entryEl.style.display="flex";
-  const coverSrc=entryCfg.封面||list[0].封面||"";
+  /* 入口封面只认后台“项目教程入口”自己设置的封面，不再借用第一个项目的封面，避免删了还显示 */
+  const coverSrc=entryCfg.封面||"";
   const entryCover=coverSrc
     ? '<span class="pe-cover"><img src="'+esc(coverSrc)+'" alt=""></span>'
     : '<span class="pe-cover">'+(ICO.doc||"")+'</span>';
-  entryEl.href="?s="+encodeURIComponent(key)+"&plist=1"+projectPreviewQS;
+  /* 点“项目教程库”直接进首页（带蓝色横幅）；进的是当前产品的筛选首页 */
+  entryEl.href=HOME_PATH+"?product="+encodeURIComponent(key)+(params.get("preview")==="1"?"&preview=1":"");
   entryEl.innerHTML=entryCover+'<span class="pe-main"><span class="pe-title">'+esc(entryCfg.标题||"项目教程库")+'</span>'+
     '<span class="pe-sub">'+esc(entryCfg.简介||"点击查看其他项目")+' · 共 '+list.length+' 个</span></span>'+
     '<span class="pe-arrow">'+ARROW_SVG+'</span>';
@@ -1058,36 +1052,49 @@ function renderProductEntry(list){
   if(cta){ cta.style.display=CONFIG.全局.显示底部操作条===false?"none":""; }
 }
 
-(function renderProjects(){
+(async function renderProjects(){
+  /* 先取统一 JSON，再决定页面；取不到就退回旧配置，不让页面卡死 */
+  await loadProjectData();
   const pkey=(params.get("p")||"").trim();
   const fromCode=(params.get("from")||"").toLowerCase();
   const fromValid=fromCode&&CONFIG.脚本[fromCode]?fromCode:"";
-  const homeBack=projectPreviewQS?"?preview=1":"./";
+  const previewSuffix=params.get("preview")==="1"?"&preview=1":"";
+  const productHome=HOME_PATH+"?product="+encodeURIComponent(key)+previewSuffix;
+  const homeBack=productFilter
+    ?(HOME_PATH+"?product="+encodeURIComponent(productFilter)+previewSuffix)
+    :(previewSuffix?(HOME_PATH+"?preview=1"):HOME_PATH);
   const allProjects=collectProjects(true);
-  const homeList=allProjects.filter(isPublished);
+  const homeList=allProjects.filter(isPublished).filter(function(x){
+    if(!productFilter) return true;
+    return (x.显示产品||[]).indexOf(productFilter)>=0;
+  });
   const productList=collectProjects(false).filter(function(x){
     if(!isPublished(x)) return false;
     return (x.显示产品||[]).indexOf(key)>=0;
   });
+
+  /* 旧的产品内纯项目列表统一回首页产品筛选，首页蓝色横幅才会出现 */
+  if(key && params.get("plist")==="1" && !pkey){
+    location.replace(productHome); return;
+  }
 
   if(pkey){
     let one=null;
     if(isHome){
       one=allProjects.find(function(x){return x.id===pkey;});
       if(one&&!isPublished(one)) one=null;
-      if(!one){ renderMissing("项目不存在或已下架","这个项目可能已被删除或尚未发布。",fromValid?"?s="+fromValid:homeBack,"返回首页"); return; }
-      const backHref=fromValid?("?s="+encodeURIComponent(fromValid)):homeBack;
+      if(!one){ renderMissing("项目不存在或已下架","这个项目可能已被删除或尚未发布。",fromValid?("?s="+fromValid+previewSuffix):homeBack,"返回首页"); return; }
+      const backHref=fromValid?("?s="+encodeURIComponent(fromValid)+previewSuffix):homeBack;
       renderDetail(one,backHref,fromValid?("返回"+esc((CONFIG.脚本[fromValid]||{}).名称||"产品教程")):"返回首页");
     }else{
       one=productList.find(function(x){return x.id===pkey;});
-      if(!one){ renderMissing("项目不存在或未开放","这个项目可能已下架，或没有勾选当前产品。","?s="+encodeURIComponent(key)+"&plist=1"+projectPreviewQS,"返回项目列表"); return; }
-      renderDetail(one,"?s="+encodeURIComponent(key)+"&plist=1"+projectPreviewQS,"返回项目列表");
+      if(!one){ renderMissing("项目不存在或未开放","这个项目可能已下架，或没有勾选当前产品。",productHome,"返回项目教程"); return; }
+      renderDetail(one,productHome,"返回项目教程");
     }
     return;
   }
 
   if(isHome){ renderHome(homeList); return; }
-  if(params.get("plist")==="1"){ renderProductList(productList); return; }
   if(productList.length) renderProductEntry(productList);
 })();
 
