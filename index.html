@@ -9,6 +9,10 @@
 <meta property="og:title" content="使用说明">
 <meta property="og:description" content="按视频操作，一步一步来即可。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233370ff'/%3E%3Cpath d='M13 10l10 6-10 6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://gh.chjina.com" crossorigin>
+<link rel="dns-prefetch" href="https://gh.chjina.com">
+<link rel="preconnect" href="https://ghfast.top" crossorigin>
+<link rel="dns-prefetch" href="https://ghfast.top">
 <style>
   :root{
     --text:#1f2329; --text-2:#646a73; --text-3:#8f959e;
@@ -26,8 +30,27 @@
   .tip{background:var(--bg-2);border-radius:8px;padding:10px 14px;margin:0 0 24px;font-size:13px;
     line-height:1.55;border-left:3px solid var(--blue);}
   .h2{font-size:15px;font-weight:600;margin:26px 0 10px;color:var(--text-2);letter-spacing:.5px;}
+  .prod-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;}
+  .prod-nav a{font-size:13px;color:#4b5563;text-decoration:none;padding:6px 12px;border:1px solid #e5e6eb;
+    border-radius:999px;background:#fff;transition:background .15s,border-color .15s,color .15s;}
+  .prod-nav a:hover{background:#fafbfc;border-color:#cbd2dc;}
+  .prod-nav a.active{background:var(--blue-soft);border-color:#c9d9ff;color:var(--blue);font-weight:600;}
   .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
     border-radius:8px;margin-bottom:8px;cursor:pointer;transition:background .15s,border-color .15s;background:#fff;}
+  .row-cover{flex:0 0 96px;width:96px;aspect-ratio:16/9;border-radius:6px;object-fit:cover;background:var(--bg-2);display:block;}
+  .row-cover-empty{display:flex;align-items:center;justify-content:center;background:var(--blue-soft);}
+  .row-cover-empty svg{width:18px;height:18px;fill:var(--blue);}
+  .row-name-line{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;}
+  .row-tag{flex:0 0 auto;font-size:11px;line-height:1.7;padding:0 7px;border-radius:4px;background:#f2f4f7;color:#646a73;}
+  .lk-type{flex:0 0 auto;font-size:11px;line-height:1.8;padding:0 7px;border-radius:4px;background:#f2f4f7;color:#646a73;margin-right:6px;}
+  .faq-item{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff;overflow:hidden;}
+  .faq-item summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:14px;font-weight:600;position:relative;padding-right:38px;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-3);font-weight:400;font-size:20px;line-height:1;}
+  .faq-item[open] summary::after{content:"−";}
+  .faq-a{padding:0 14px 13px;color:#565b66;font-size:13px;line-height:1.65;}
+  .notice{font-size:13px;color:#565b66;background:#fbfaf5;border:1px solid #efe7cf;border-radius:8px;
+    padding:10px 13px;margin:18px 0 0;white-space:pre-wrap;}
   .row:hover{background:#fafbfc;border-color:#d0d3d9;}
   .play{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);
     display:flex;align-items:center;justify-content:center;}
@@ -110,13 +133,29 @@
   .player-box:fullscreen video{height:100%;}
   .player-box:-webkit-full-screen{border:none;border-radius:0;}
   @media (max-width:520px){
-    .wrap{padding:26px 14px 48px;}
+    .wrap{padding:26px 14px 104px;}
     h1{font-size:22px;}
-    .row{padding:11px 12px;}
+    .row{padding:11px 12px;gap:10px;}
+    .row-cover{flex-basis:82px;width:82px;}
     .link-card{padding:13px 12px;}
     .img-card{width:calc(50% - 7px);}
     .timetxt{font-size:11px;}
     .tip{font-size:12px;padding:9px 12px;}
+    .prod-nav{gap:7px;margin-bottom:18px;}
+    .prod-nav a{padding:5px 10px;font-size:12px;}
+  }
+  .cta-bar{display:none;}
+  @media (max-width:640px){
+    body.has-cta{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
+    .cta-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999;
+      gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,.96);border-top:1px solid #e5e6eb;
+      backdrop-filter:blur(10px);box-shadow:0 -8px 24px rgba(15,23,42,.08);}
+    .cta-bar a{flex:1;text-align:center;text-decoration:none;font-size:15px;font-weight:700;
+      padding:12px 10px;border-radius:9px;line-height:1.2;}
+    .cta-buy{background:#1456f0;color:#fff;}
+    .cta-dl{background:#eaf7ef;color:#15803d;border:1px solid #c8e6d2;}
+    .cta-bar.only-one a{flex:1;}
   }
 </style>
 </head>
@@ -126,6 +165,7 @@
   <h1 id="t-title"></h1>
   <p class="sub" id="t-sub"></p>
   <div class="tip" id="t-tip"></div>
+  <nav class="prod-nav" id="prod-nav" aria-label="切换产品"></nav>
 
   <div class="h2" id="v-head">视频教程</div>
   <div id="sec-wrap"></div>
@@ -138,8 +178,15 @@
   <div class="h2" id="l-head">相关链接</div>
   <div id="link-wrap"></div>
 
+  <div id="faq-sec" style="display:none">
+    <div class="h2">常见问题</div>
+    <div id="faq-wrap"></div>
+  </div>
+
+  <div class="notice" id="t-notice" style="display:none"></div>
   <div class="foot" id="t-foot"></div>
 </div>
+<div class="cta-bar" id="cta-bar" style="display:none"></div>
 
 <script>
 /* ============================================================
@@ -151,22 +198,41 @@ const CONFIG = {
     提示: "有蓝牙点击器的看「蓝牙教程」，没有点击器的看「无障碍教程」",
     链接: [],
     图片: [],
-    页脚: "本页内容仅供购买用户参考使用。"
+    页脚: "本页内容仅供购买用户参考使用。",
+    二维码说明: "注：浏览器扫码下载",
+    显示底部操作条: true,
+    常见问题: [
+      {
+        问题: "先看蓝牙教程还是无障碍教程？",
+        回答: "有蓝牙点击器就看「蓝牙教程」；没有点击器就看「无障碍教程」。"
+      },
+      {
+        问题: "卡密在哪里购买？",
+        回答: "点页面上的「24 小时自助购卡」进入购买页面，付款后按平台提示提取卡密。"
+      },
+      {
+        问题: "卡密提示已激活或更换手机怎么办？",
+        回答: "请以购买页的售后说明为准，联系购买页客服处理设备换绑。"
+      }
+    ]
   },
   脚本: {
     xh: {
       名称: "星辉",
       标题: "星辉使用说明",
       二维码: "qrcodes/xh.jpg",
+      更新说明: "",
       链接: [
         {
           名称: "24 小时自助购卡",
           说明: "点击进入购买页面",
+          类型: "购卡",
           地址: "https://www.qianxun1688.com/liebiao/32C6BA909E50C258"
         },
         {
           名称: "星辉下载地址",
           说明: "点击进入网盘下载",
+          类型: "下载",
           地址: "https://wwsk.lanzouu.com/s/wowkeji"
         }
       ],
@@ -191,15 +257,18 @@ const CONFIG = {
       名称: "天蝎",
       标题: "天蝎使用说明",
       二维码: "qrcodes/tx.jpg",
+      更新说明: "",
       链接: [
         {
           名称: "24 小时自助购卡",
           说明: "点击进入购买页面",
+          类型: "购卡",
           地址: "https://www.qianxun1688.com/liebiao/A28708F6E4B3FEEB"
         },
         {
           名称: "天蝎下载地址",
           说明: "点击进入网盘下载",
+          类型: "下载",
           地址: "https://wwtf.lanzoup.com/b004ilbuzg"
         }
       ],
@@ -224,15 +293,18 @@ const CONFIG = {
       名称: "掘金小能手",
       标题: "掘金小能手使用说明",
       二维码: "qrcodes/jj.jpg",
+      更新说明: "",
       链接: [
         {
           名称: "24 小时自助购卡",
           说明: "点击进入购买页面",
+          类型: "购卡",
           地址: "https://www.qianxun1688.com/liebiao/3553B5D2E8B2D7AE"
         },
         {
           名称: "掘金小能手下载地址",
           说明: "点击进入网盘下载",
+          类型: "下载",
           地址: "https://wwyg.lanzoup.com/b00q0ku0kd"
         }
       ],
@@ -257,15 +329,18 @@ const CONFIG = {
       名称: "萝卜头",
       标题: "萝卜头使用说明",
       二维码: "qrcodes/lbt.jpg",
+      更新说明: "",
       链接: [
         {
           名称: "24 小时自助购卡",
           说明: "点击进入购买页面",
+          类型: "购卡",
           地址: "https://www.qianxun1688.com/liebiao/2A24A4EB84803C74"
         },
         {
           名称: "萝卜头下载地址",
           说明: "点击进入网盘下载",
+          类型: "下载",
           地址: "https://share.feijipan.com/s/h5Ht4o9a"
         }
       ],
@@ -290,15 +365,18 @@ const CONFIG = {
       名称: "风清扬",
       标题: "风清扬使用说明",
       二维码: "qrcodes/fqy.jpg",
+      更新说明: "",
       链接: [
         {
           名称: "24 小时自助购卡",
           说明: "点击进入购买页面",
+          类型: "购卡",
           地址: "https://www.qianxun1688.com/liebiao/2BE50B0948BBCBFF"
         },
         {
           名称: "风清扬下载地址",
           说明: "点击进入网盘下载",
+          类型: "下载",
           地址: "https://benc.lanzouv.com/b0fqqmg3e"
         }
       ],
@@ -365,12 +443,30 @@ me.图片=S.图片||G.图片;
 
 document.getElementById("t-pill").textContent=me.名称;
 document.getElementById("t-title").textContent=me.标题;
-document.getElementById("t-title").style.display="none";
-document.getElementById("t-sub").style.display="none";
+document.getElementById("t-title").style.display="";
+document.getElementById("t-sub").style.display="";
 document.getElementById("t-sub").textContent=me.副标题;
 document.getElementById("t-tip").textContent=me.提示;
 document.getElementById("t-foot").textContent=me.页脚;
+if(me.更新说明){
+  const notice=document.getElementById("t-notice");
+  notice.textContent=me.更新说明;
+  notice.style.display="block";
+}
 document.title=me.标题;
+
+/* 顶部产品切换：五个产品互相可跳，不改变原有 ?s= 链接 */
+(function renderProdNav(){
+  const nav=document.getElementById("prod-nav");
+  Object.keys(CONFIG.脚本).forEach(function(code){
+    const p=CONFIG.脚本[code];
+    const a=document.createElement("a");
+    a.href="?s="+encodeURIComponent(code);
+    a.textContent=p.名称||code;
+    if(code===key) a.className="active";
+    nav.appendChild(a);
+  });
+})();
 
 /* 地址密文，运行时解密 */
 function _d(s){
@@ -383,14 +479,6 @@ function _d(s){
 const PROXY_PREFIXES=[
   "EBxZGBZWXwJVWBxVEAJEBgRCE0JfHw==",
   "EBxZGBZWXwJVWFRXCxwDHAocXw==",
-  "EBxZGBZWXwJVWUZeDQoDCgoHGQNfX1cZ",
-  "EBxZGBZWXwJVWEJEFxBURggDHkZXSUBXAUZDDRFD",
-  "EBxZGBZWXwJVWUZeDQoDDQECH1tTQxxOARIC",
-  "EBxZGBZWXwJVWBxfHAlUDRdCE0JfHw==",
-  "EBxZGBZWXwJRVFwYGxpMGw0BEwNRX18Z",
-  "EBxZGBZWXwJUUUFCHwFZRgYPXw==",
-  "EBxZGBZWXwJVWB9GCgdVEUsPH0Ad",
-  "EBxZGBZWXwJVWUZeDQoAGBcDCFQcXFtOAAFDD0sYH10d",
   ""
 ].map(_d);
 
@@ -433,11 +521,20 @@ window.addEventListener("popstate",function(){
 (me.视频||[]).filter(function(v){return v.显示!==false;}).forEach(function(v,vi){
   const row=document.createElement("div");
   row.className="row";
-  row.innerHTML='<div class="play">'+PLAY_SVG+'</div>'+
-    '<div class="row-main"><div class="row-name">'+esc(v.名称)+'</div>'+
+  const cover=v.封面
+    ? '<img class="row-cover" src="'+esc(v.封面)+'" alt="" loading="lazy">'
+    : '<div class="row-cover row-cover-empty">'+PLAY_SVG+'</div>';
+  const tag=v.标签 ? '<span class="row-tag">'+esc(v.标签)+'</span>' : '';
+  row.innerHTML=cover+
+    '<div class="row-main"><div class="row-name-line">'+tag+'<div class="row-name">'+esc(v.名称)+'</div></div>'+
     '<div class="row-desc">'+esc(v.说明)+'</div></div>'+
     '<div class="row-arrow">'+ARROW_SVG+'</div>';
   row.addEventListener("click",function(){ openPlayer(row,v,vi); });
+  row.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openPlayer(row,v,vi); }
+  });
+  row.tabIndex=0;
+  row.setAttribute("role","button");
   wrapEl.appendChild(row);
 });
 
@@ -479,10 +576,19 @@ function openPlayer(row,v,vi){
       ctx.drawImage(video,(canvas.width-dw)/2,(canvas.height-dh)/2,dw,dh);
     }
   }
-  function loop(){ drawFrame(); rafId=requestAnimationFrame(loop); }
-  function onResize(){ sizeCanvas(); }
+  /* 只在播放时逐帧绘制；暂停/页面隐藏时停止绘制，避免手机持续耗电 */
+  function loop(){
+    if(!document.hidden&&!video.paused&&!video.ended&&video.readyState>=2){ drawFrame(); }
+    rafId=requestAnimationFrame(loop);
+  }
+  function onResize(){ sizeCanvas(); drawFrame(); }
+  function onVisibility(){ if(!document.hidden) drawFrame(); }
   window.addEventListener("resize",onResize);
+  document.addEventListener("visibilitychange",onVisibility);
   video.addEventListener("loadedmetadata",sizeCanvas);
+  video.addEventListener("loadeddata",drawFrame);
+  video.addEventListener("seeked",drawFrame);
+  video.addEventListener("play",drawFrame);
 
   /* 控制条 */
   const cbar=document.createElement("div");
@@ -749,12 +855,9 @@ function openPlayer(row,v,vi){
     else{ (box.requestFullscreen||box.webkitRequestFullscreen).call(box); }
   }
   fsbtn.addEventListener("click",function(e){ e.stopPropagation(); toggleFS(); });
-  document.addEventListener("fullscreenchange",function(){
-    fsbtn.innerHTML=isFS()?EXITFS_SVG:FS_SVG;
-  });
-  document.addEventListener("webkitfullscreenchange",function(){
-    fsbtn.innerHTML=isFS()?EXITFS_SVG:FS_SVG;
-  });
+  function onFSChange(){ fsbtn.innerHTML=isFS()?EXITFS_SVG:FS_SVG; }
+  document.addEventListener("fullscreenchange",onFSChange);
+  document.addEventListener("webkitfullscreenchange",onFSChange);
 
   /* 结束：重播层 */
   video.addEventListener("ended",function(){
@@ -777,8 +880,10 @@ function openPlayer(row,v,vi){
   }
 
   /* 网络状态 */
-  window.addEventListener("offline",function(){ showToast("网络已断开"); });
-  window.addEventListener("online",function(){ showToast("网络已恢复"); });
+  function onOffline(){ showToast("网络已断开"); }
+  function onOnline(){ showToast("网络已恢复"); }
+  window.addEventListener("offline",onOffline);
+  window.addEventListener("online",onOnline);
 
   /* 键盘快捷键（桌面） */
   function onKey(e){
@@ -800,6 +905,11 @@ function openPlayer(row,v,vi){
     clearInterval(watchTimer);
     cancelAnimationFrame(rafId);
     window.removeEventListener("resize",onResize);
+    window.removeEventListener("offline",onOffline);
+    window.removeEventListener("online",onOnline);
+    document.removeEventListener("visibilitychange",onVisibility);
+    document.removeEventListener("fullscreenchange",onFSChange);
+    document.removeEventListener("webkitfullscreenchange",onFSChange);
     document.removeEventListener("keydown",onKey);
   }
 
@@ -822,7 +932,6 @@ function openPlayer(row,v,vi){
   activePlayer=api;
 
   loadSrc();
-  startRace();
   video.play().catch(function(){});
   showBar();
 }
@@ -840,24 +949,93 @@ if(me.图片&&me.图片.length){
   });
 }
 
-/* 链接区：下载卡(最后一条)下方直接内嵌对应二维码，无需点击，附扫码说明 */
+/* 链接区：按“类型”渲染，二维码固定跟随“下载”链接，不再依赖数组最后一条 */
 const lw=document.getElementById("link-wrap");
-(me.链接||[]).filter(function(l){return l.显示!==false;}).forEach(function(l,idx,arr){
+const visibleLinks=(me.链接||[]).filter(function(l){return l.显示!==false;});
+function linkTypeOf(l,idx){
+  if(l.类型) return l.类型;
+  const n=(l.名称||"");
+  if(/购卡|购买|自助/.test(n)) return "购卡";
+  if(/下载|网盘/.test(n)) return "下载";
+  return idx===0?"购卡":(idx===1?"下载":"备用");
+}
+function linkIconOf(l,type,idx){
+  if(l.图标&&ICO[l.图标]) return ICO[l.图标];
+  if(type==="购卡") return ICO_GEM;
+  if(type==="下载") return ICO_CLOUD;
+  if(type==="客服") return ICO.service;
+  return ICO.link||ICO_CLOUD;
+}
+let qrInserted=false;
+visibleLinks.forEach(function(l,idx){
+  const type=linkTypeOf(l,idx);
   const a=document.createElement("a");
   a.className="link-card";
-  a.href=l.地址; a.target="_blank"; a.rel="noopener";
-  a.innerHTML='<span class="lk-ico">'+(l.图标?ICO[l.图标]:(idx===0?ICO_GEM:ICO_CLOUD))+'</span>'+
-    '<div class="lk-body"><div class="lk-t">'+esc(l.名称)+'</div><div class="lk-d">'+esc(l.说明)+'</div></div>'+
+  a.href=l.地址; a.target="_blank"; a.rel="noopener noreferrer";
+  a.innerHTML='<span class="lk-ico">'+linkIconOf(l,type,idx)+'</span>'+
+    '<div class="lk-body"><div class="lk-t"><span class="lk-type">'+esc(type)+'</span>'+esc(l.名称)+'</div><div class="lk-d">'+esc(l.说明)+'</div></div>'+
     '<div class="arrow">'+ARROW_SVG+'</div>';
   lw.appendChild(a);
-  if(idx===arr.length-1&&me.二维码){
+  if(type==="下载"&&me.二维码&&!qrInserted){
+    qrInserted=true;
     const qb=document.createElement("div");
     qb.className="qr-block";
-    qb.innerHTML='<img class="qr-img" src="'+esc(me.二维码)+'" alt="'+esc(me.名称)+'下载二维码" loading="lazy">'+
-      '<div class="qr-note">注：浏览器扫码下载</div>';
+    qb.innerHTML='<img class="qr-img" src="'+esc(me.二维码)+'" alt="'+esc(me.名称)+'下载二维码">'+
+      '<div class="qr-note">'+esc(me.二维码说明||"注：浏览器扫码下载")+'</div>';
     lw.appendChild(qb);
   }
 });
+if(!qrInserted&&me.二维码&&visibleLinks.length){
+  const qb=document.createElement("div");
+  qb.className="qr-block";
+  qb.innerHTML='<img class="qr-img" src="'+esc(me.二维码)+'" alt="'+esc(me.名称)+'二维码">'+
+    '<div class="qr-note">'+esc(me.二维码说明||"注：浏览器扫码下载")+'</div>';
+  lw.appendChild(qb);
+}
+
+/* 手机底部固定操作条：自动取“购卡/下载”类型 */
+(function renderCta(){
+  const bar=document.getElementById("cta-bar");
+  if(!bar||G.显示底部操作条===false) return;
+  const buy=visibleLinks.find(function(l,i){return linkTypeOf(l,i)==="购卡";});
+  const dl=visibleLinks.find(function(l,i){return linkTypeOf(l,i)==="下载";});
+  if(!buy&&!dl) return;
+  if(!buy||!dl) bar.classList.add("only-one");
+  if(buy){
+    const a=document.createElement("a");
+    a.className="cta-buy"; a.href=buy.地址; a.target="_blank"; a.rel="noopener noreferrer";
+    a.textContent="立即购卡";
+    bar.appendChild(a);
+  }
+  if(dl){
+    const a=document.createElement("a");
+    a.className="cta-dl"; a.href=dl.地址; a.target="_blank"; a.rel="noopener noreferrer";
+    a.textContent="下载软件";
+    bar.appendChild(a);
+  }
+  bar.style.display="flex";
+  document.body.classList.add("has-cta");
+})();
+
+/* 常见问题（全局，可在后台增删） */
+(function renderFaq(){
+  const list=G.常见问题;
+  if(!Array.isArray(list)||!list.length) return;
+  const sec=document.getElementById("faq-sec");
+  const wrap=document.getElementById("faq-wrap");
+  sec.style.display="block";
+  list.forEach(function(it){
+    if(!it||!it.问题) return;
+    const d=document.createElement("details");
+    d.className="faq-item";
+    const s=document.createElement("summary");
+    s.textContent=it.问题;
+    const a=document.createElement("div");
+    a.className="faq-a";
+    a.textContent=it.回答||"";
+    d.appendChild(s); d.appendChild(a); wrap.appendChild(d);
+  });
+})();
 </script>
 </body>
 </html>
