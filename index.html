@@ -146,6 +146,7 @@
     background:var(--bg-2);display:block;}
   .proj-cover-empty{display:flex;align-items:center;justify-content:center;background:var(--blue-soft);}
   .proj-cover-empty svg{width:22px;height:22px;fill:var(--blue);}
+  .proj-empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:14px;}
   .proj-main{flex:1 1 auto;min-width:0;padding:0;}
   .proj-title{font-size:13px;font-weight:600;line-height:1.35;display:-webkit-box;
     -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
@@ -268,13 +269,17 @@ const CONFIG = {
     },
     项目教程: [
       {
-        id: "pmx210pmp3u",
+        id: "pmx213p96oq",
         标题: "新项目教程",
         简介: "",
         封面: "",
         显示: true,
         显示产品: [
-          "tx"
+          "tx",
+          "xh",
+          "jj",
+          "lbt",
+          "fqy"
         ],
         块: [
           {
@@ -538,10 +543,11 @@ if(params.get("preview")==="1"){
   }catch(e){}
 }
 const key=(params.get("s")||"").toLowerCase();
+const isCollection=params.get("c")==="1";
 const G=CONFIG.全局;
-const S=key?CONFIG.脚本[key]:null;
+const S=key?CONFIG.脚本[key]:(isCollection?{名称:"项目合集",标题:"项目教程合集",副标题:"点击查看所有项目教程",链接:[],图片:[],视频:[],常见问题:[],二维码:"",二维码说明:""}:null);
 
-/* 必须带对应教程的 ?s= 才显示内容；根地址和错误代号不给教程 */
+/* 必须带对应教程的 ?s=，或使用独立项目合集 ?c=1；根地址和错误代号不给教程 */
 if(!S){
   document.title="请使用完整教程链接";
   const gate=document.querySelector(".wrap");
@@ -554,7 +560,7 @@ const me=Object.assign({},G,S);
 me.链接=S.链接||G.链接;
 me.图片=S.图片||G.图片;
 
-document.getElementById("t-pill").textContent=me.名称;
+document.getElementById("t-pill").textContent=isCollection?"项目合集":me.名称;
 document.getElementById("t-title").textContent=me.标题;
 document.getElementById("t-title").style.display="";
 document.getElementById("t-sub").style.display="";
@@ -642,7 +648,7 @@ window.addEventListener("popstate",function(){
 let projectDetail=false;
 (function renderProjects(){
   const allGlobal=Array.isArray((CONFIG.全局||{}).项目教程)?CONFIG.全局.项目教程:[];
-  const legacy=Array.isArray(me.项目教程)?me.项目教程.map(function(pr){return Object.assign({},pr,{显示产品:[key]});}):[];
+  const legacy=isCollection?[]:(Array.isArray(me.项目教程)?me.项目教程.map(function(pr){return Object.assign({},pr,{显示产品:[key]});}):[]);
   const seen={};
   const merged=allGlobal.concat(legacy).filter(function(x){
     if(!x||!x.id||seen[x.id]) return false;
@@ -651,17 +657,37 @@ let projectDetail=false;
   const list=merged.filter(function(x){
     if(!x||x.显示===false||!String(x.标题||"").trim()) return false;
     const products=Array.isArray(x.显示产品)?x.显示产品:[key];
-    return products.indexOf(key)>=0;
+    return isCollection ? products.length>0 : products.indexOf(key)>=0;
   });
-  if(!list.length) return;
+  if(!list.length){
+    if(isCollection){
+      projectDetail=true;
+      ["v-head","sec-wrap","img-sec","l-head","link-wrap","faq-sec","t-notice","t-tip"].forEach(function(id){
+        const el=document.getElementById(id); if(el) el.style.display="none";
+      });
+      const cta=document.getElementById("cta-bar"); if(cta){cta.style.display="none";cta.innerHTML="";}
+      document.getElementById("t-pill").textContent="项目合集";
+      document.getElementById("t-title").textContent="项目合集";
+      const sub=document.getElementById("t-sub");
+      sub.style.display=""; sub.textContent="项目教程正在整理中，敬请期待";
+      document.title="项目合集";
+      const secEl=document.getElementById("proj-sec"), headEl=document.getElementById("proj-head"), entryBox=document.getElementById("proj-entry");
+      if(secEl) secEl.style.display="block";
+      if(headEl) headEl.style.display="none";
+      if(entryBox) entryBox.style.display="none";
+      const box=document.getElementById("proj-wrap");
+      if(box) box.innerHTML='<div class="proj-empty">暂无项目教程，稍后再来看看。</div>';
+    }
+    return;
+  }
   const entryCfg=Object.assign({标题:"项目教程合集",简介:"点击查看其他项目",封面:"",显示:true},CONFIG.全局.项目教程入口||{});
-  if(entryCfg.显示===false) return;
+  if(!isCollection && entryCfg.显示===false) return;
   const sec=document.getElementById("proj-sec");
   const wrap=document.getElementById("proj-wrap");
   const head=document.getElementById("proj-head");
   const entryEl=document.getElementById("proj-entry");
   const pkey=(params.get("p")||"").trim();
-  const isList=params.get("plist")==="1";
+  const isList=isCollection ? !pkey : params.get("plist")==="1";
   const previewQS=params.get("preview")==="1"?"&preview=1":"";
   const one=pkey?list.find(function(x){return x.id===pkey;}):null;
 
@@ -673,6 +699,7 @@ let projectDetail=false;
     });
     const cta=document.getElementById("cta-bar"); if(cta){cta.style.display="none";cta.innerHTML="";}
     document.getElementById("t-title").textContent=one.标题;
+    document.getElementById("t-pill").textContent="项目合集";
     const sub=document.getElementById("t-sub");
     sub.style.display="";
     sub.textContent=one.简介||"";
@@ -680,7 +707,10 @@ let projectDetail=false;
     head.style.display="none";
     entryEl.style.display="none";
     sec.style.display="block";
-    let h='<a class="proj-back" href="?s='+encodeURIComponent(key)+'&plist=1'+previewQS+'">← 返回项目列表</a>';
+    const backHref=isCollection
+      ? "?c=1"+previewQS
+      : "?s="+encodeURIComponent(key)+"&plist=1"+previewQS;
+    let h='<a class="proj-back" href="'+backHref+'">← 返回项目列表</a>';
     if(one.封面) h+='<div class="doc-block"><img class="doc-img" src="'+esc(one.封面)+'" alt="'+esc(one.标题)+'" loading="lazy"></div>';
     const blocks=Array.isArray(one.块)?one.块:[];
     blocks.forEach(function(b){
@@ -739,10 +769,11 @@ let projectDetail=false;
       const el=document.getElementById(id); if(el) el.style.display="none";
     });
     const cta=document.getElementById("cta-bar"); if(cta){cta.style.display="none";cta.innerHTML="";}
-    document.getElementById("t-title").textContent="项目教程";
+    document.getElementById("t-title").textContent=isCollection?"项目合集":"项目教程";
+    document.getElementById("t-pill").textContent="项目合集";
     const sub=document.getElementById("t-sub");
     sub.style.display=""; sub.textContent="共 "+list.length+" 个项目，点击查看完整内容";
-    document.title="项目教程";
+    document.title=isCollection?"项目合集":"项目教程";
     sec.style.display="block";
     head.style.display="none";
     entryEl.style.display="none";
@@ -750,10 +781,13 @@ let projectDetail=false;
       const cover=x.封面
         ? '<img class="proj-cover" src="'+esc(x.封面)+'" alt="" loading="lazy">'
         : '<div class="proj-cover proj-cover-empty">'+(ICO.doc||"")+'</div>';
-      return '<a class="proj-card" href="?s='+encodeURIComponent(key)+'&p='+encodeURIComponent(x.id)+previewQS+'">'+
+      const href=isCollection
+        ? "?c=1&p="+encodeURIComponent(x.id)+previewQS
+        : "?s="+encodeURIComponent(key)+"&p="+encodeURIComponent(x.id)+previewQS;
+      return '<a class="proj-card" href="'+href+'">'+
         cover+'<div class="proj-main"><div class="proj-title">'+esc(x.标题)+'</div><div class="proj-more">点击查看 ›</div></div></a>';
     }).join("");
-    wrap.innerHTML='<a class="proj-back" href="?s='+encodeURIComponent(key)+previewQS+'">← 返回教程首页</a>'+
+    wrap.innerHTML=(isCollection?"":'<a class="proj-back" href="?s='+encodeURIComponent(key)+previewQS+'">← 返回教程首页</a>')+
       '<div class="proj-grid">'+cards+'</div>';
     return;
   }
