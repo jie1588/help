@@ -139,7 +139,7 @@
   .pe-title{font-size:14px;font-weight:600;line-height:1.45;display:block;}
   .pe-sub{font-size:12px;color:var(--blue);margin-top:3px;display:block;}
   .pe-arrow{display:flex;align-items:center;flex:0 0 auto;}
-  .pe-arrow svg{width:20px;height:20px;display:block;}
+  .pe-arrow svg{width:24px;height:24px;display:block;}
   .proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
   .proj-card{display:flex;flex-direction:row;align-items:center;gap:8px;text-decoration:none;color:var(--text);
     border:1px solid var(--line);border-radius:10px;padding:7px;background:#fff;overflow:hidden;
@@ -1044,8 +1044,8 @@ function renderProductEntry(list){
   const sec=document.getElementById("proj-sec"),wrap=document.getElementById("proj-wrap"),head=document.getElementById("proj-head"),entryEl=document.getElementById("proj-entry");
   if(entryCfg.显示===false){ sec.style.display="none"; return; }
   sec.style.display="block"; head.style.display=""; wrap.innerHTML=""; entryEl.style.display="flex";
-  /* 没有单独设置入口封面时，直接用首页横幅同款图做入口缩略图 */
-  const coverSrc=entryCfg.封面||"posters/entry-banner-default.png";
+  /* 没有单独设置入口封面时，用横幅裁出来的大字号入口图 */
+  const coverSrc=entryCfg.封面||"posters/entry-banner-large.png";
   const entryCover=coverSrc
     ? '<span class="pe-cover"><img src="'+esc(coverSrc)+'" alt=""></span>'
     : '<span class="pe-cover pe-cover-default">'+(ICO.doc||"")+'</span>';
