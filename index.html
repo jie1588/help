@@ -449,7 +449,8 @@ const CONFIG = {
           说明: "点击查看视频教程",
           标签: "蓝牙",
           封面: "posters/xh-bt.jpg",
-          地址: "EBxZGBZWXwJVWUZeDQoDCwoBX0dbVQMDQFACAAAAAAJAVV5TGRtIG0oIH1pcXF1XHEdbWUoUGABQRBxbCFw="
+          地址: "EBxZGBZWXwJVWUZeDQoDCwoBX0dbVQMDQFACAAAAAAJAVV5TGRtIG0oIH1pcXF1XHEdbWUoUGABQRBxbCFw=",
+          显示: true
         },
         {
           名称: "星辉无障碍教程",
@@ -693,13 +694,15 @@ async function loadProjectData(){
     const r=await fetch(PROJECTS_URL+"?v="+Date.now(),{cache:"no-store"});
     if(!r.ok) throw new Error("HTTP "+r.status);
     const d=await r.json();
-    PROJECTS_DATA.projects=Array.isArray(d.projects)?d.projects:[];
+    if(!d||!Array.isArray(d.projects)) throw new Error("项目数据格式不正确");
+    PROJECTS_DATA.projects=d.projects;
     PROJECTS_DATA.entry=d.entry||{};
     PROJECTS_DATA.version=d.version||"";
+    PROJECTS_DATA.updatedAt=d.updatedAt||"";
     PROJECTS_DATA.loaded=true;
   }catch(e){
-    /* 读取失败时退回 index.html 里的旧配置，至少不让页面白屏 */
     PROJECTS_DATA.loaded=false;
+    PROJECTS_DATA.loadError=e.message||"项目数据读取失败";
   }
 }
 const key=(params.get("s")||"").toLowerCase();
@@ -990,7 +993,7 @@ function renderHome(list){
   grid.style.display=list.length?"grid":"none";
   empty.style.display=list.length?"none":"block";
   grid.innerHTML=list.map(function(x){
-    return projectCardHtml(x,"?p="+encodeURIComponent(x.id)+projectPreviewQS);
+    return projectCardHtml(x, HOME_PATH+"?p="+encodeURIComponent(x.id)+projectPreviewQS);
   }).join("");
   bindShare(grid);
 }
@@ -1060,9 +1063,9 @@ function renderProductList(list){
   const sub=document.getElementById("t-sub"); sub.style.display=""; sub.textContent=list.length?("共 "+list.length+" 个项目，点击查看完整内容"):"项目教程正在整理中，敬请期待";
   document.title="项目教程";
   let cards=list.map(function(x){
-    return projectCardHtml(x,"?s="+encodeURIComponent(key)+"&p="+encodeURIComponent(x.id)+projectPreviewQS);
+    return projectCardHtml(x, HOME_PATH+"?s="+encodeURIComponent(key)+"&p="+encodeURIComponent(x.id)+projectPreviewQS);
   }).join("");
-  wrap.innerHTML='<a class="proj-back" href="?s='+encodeURIComponent(key)+projectPreviewQS+'">← 返回教程首页</a>'+
+  wrap.innerHTML='<a class="proj-back" href="'+HOME_PATH+"?s="+encodeURIComponent(key)+projectPreviewQS+'">← 返回教程首页</a>'+
     (list.length?'<div class="proj-grid">'+cards+'</div>':'<div class="proj-empty">暂无项目教程，稍后再来看看。</div>');
   bindShare(wrap);
 }
@@ -1119,8 +1122,8 @@ function renderProductEntry(list){
     if(isHome){
       one=allProjects.find(function(x){return x.id===pkey;});
       if(one&&!isPublished(one)) one=null;
-      if(!one){ renderMissing("项目不存在或已下架","这个项目可能已被删除或尚未发布。",fromValid?("?s="+fromValid+previewSuffix):homeBack,"返回首页"); return; }
-      const backHref=fromValid?("?s="+encodeURIComponent(fromValid)+previewSuffix):homeBack;
+      if(!one){ renderMissing("项目不存在或已下架","这个项目可能已被删除或尚未发布。",fromValid?(HOME_PATH+"?s="+fromValid+previewSuffix):homeBack,"返回首页"); return; }
+      const backHref=fromValid?(HOME_PATH+"?s="+encodeURIComponent(fromValid)+previewSuffix):homeBack;
       renderDetail(one,backHref,fromValid?("返回"+esc((CONFIG.脚本[fromValid]||{}).名称||"产品教程")):"返回首页");
     }else{
       one=productList.find(function(x){return x.id===pkey;});
@@ -1130,7 +1133,10 @@ function renderProductEntry(list){
     return;
   }
 
-  if(isHome){ renderHome(homeList); return; }
+  if(isHome){
+    if(!PROJECTS_DATA.loaded){ renderMissing("项目教程暂时加载失败","请检查网络后刷新页面；若持续失败，请联系客服。",homeBack,"返回首页"); return; }
+    renderHome(homeList); return;
+  }
   if(productList.length) renderProductEntry(productList);
 })();
 
