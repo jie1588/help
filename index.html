@@ -756,6 +756,31 @@ const PROXY_PREFIXES=[
   "EBxZGBZWXwJKQ1NSDxtJRg4IHl4cVkAZ",
   "EBxZGBZWXwJVWUZeDQoDDQECH1tTQxxOARIC",
   ""].map(_d);
+/* 自动线路表：由小主机定时测速更新，页面每次打开自动读取最新 mirrors.json；读取失败继续用上面的内置线路 */
+let mirrorsUpdated="";
+let mirrorsReady=Promise.resolve();
+function loadMirrorConfig(){
+  if(typeof fetch!=="function") return Promise.resolve();
+  return fetch("mirrors.json?ts="+Date.now(),{cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("http "+r.status);
+    return r.json();
+  }).then(function(cfg){
+    const arr=Array.isArray(cfg)?cfg:(cfg&&Array.isArray(cfg.prefixes)?cfg.prefixes:[]);
+    const list=[];
+    arr.forEach(function(item){
+      let p=typeof item==="string"?item:((item&&item.prefix)||"");
+      p=String(p||"").trim();
+      if(/^https:\/\/[A-Za-z0-9.-]+\/$/.test(p)&&list.indexOf(p)<0) list.push(p);
+    });
+    if(list.length){
+      PROXY_PREFIXES.length=0;
+      list.slice(0,8).forEach(function(p){PROXY_PREFIXES.push(p);});
+      PROXY_PREFIXES.push("");
+      mirrorsUpdated=(cfg&&cfg.updated)||"";
+    }
+  }).catch(function(){});
+}
+mirrorsReady=loadMirrorConfig();
 
 function fmt(t){
   if(!isFinite(t)) return "0:00";
@@ -877,9 +902,14 @@ function bindVideoGuards(root){
     if(!v||!hint||!fail) return;
     const raw=v.getAttribute("src")||"";
     /* GitHub 直连在部分网络下很慢或不可用，优先走加速线路，失败再回直连 */
-    const sources=/^https:\/\/github\.com\//i.test(raw)
+    let sources=/^https:\/\/github\.com\//i.test(raw)
       ? PROXY_PREFIXES.filter(function(p){return !!p;}).map(function(p){return p+raw;}).concat([raw])
       : [raw];
+    if(/^https:\/\/github\.com\//i.test(raw)){
+      mirrorsReady.then(function(){
+        sources=PROXY_PREFIXES.filter(function(p){return !!p;}).map(function(p){return p+raw;}).concat([raw]);
+      });
+    }
     let srcIdx=0, timer=0, progressTimer=0, lastProgress=Date.now();
     function clearTimer(){ if(timer){clearTimeout(timer);timer=0;} if(progressTimer){clearInterval(progressTimer);progressTimer=0;} }
     function hideHint(){ hint.style.display="none"; }
@@ -1244,7 +1274,6 @@ function openPlayer(row,v,vi){
   const rawSources=PROXY_PREFIXES.map(function(p){return p+path;});
   const sources=[];
   rawSources.forEach(function(u){ if(u&&sources.indexOf(u)<0) sources.push(u); });
-  const MIRROR_NAMES=["gh-proxy.org","fastgit.cc","xsadwsd.kdns.fr","github.ednovas.xyz","GitHub直连"];
   let srcIdx=0;
   let ranked=sources.map(function(_,i){return i;});
   const tried={};
@@ -1261,7 +1290,11 @@ function openPlayer(row,v,vi){
   function showFail(){
     stopWatch(); spinner.style.display="none"; fail.style.display="flex"; backGuard.allow=true;
   }
-  function sourceLabel(i){ return MIRROR_NAMES[i]||("线路"+(i+1)); }
+  function sourceLabel(i){
+    const u=sources[i]||"";
+    if(!u) return "线路"+(i+1);
+    try{ const host=new URL(u).hostname; return host==="github.com"?"GitHub直连":host; }catch(_){ return "线路"+(i+1); }
+  }
   function nextSource(msg){
     if(switchCount>=8){ showFail(); return; }
     const order=ranked.concat(sources.map(function(_,i){return i;}));
