@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-29T03:56:18+08:00",
+  "updated": "2026-12-29T04:56:00+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://cfgh.ikgy.top/",
-      "host": "cfgh.ikgy.top",
-      "speed_kbps": 407.4,
+      "prefix": "https://gh.07150721.xyz/",
+      "host": "gh.07150721.xyz",
+      "speed_kbps": 425.2,
       "cors": true,
-      "latency_ms": 314,
-      "checked_at": "2026-12-29T03:56:18+08:00"
+      "latency_ms": 301,
+      "checked_at": "2026-12-29T04:56:00+08:00"
     },
     {
       "prefix": "https://ghproxy.felicity.land/",
       "host": "ghproxy.felicity.land",
-      "speed_kbps": 328.4,
+      "speed_kbps": 321.0,
       "cors": true,
-      "latency_ms": 389,
-      "checked_at": "2026-12-29T03:56:18+08:00"
+      "latency_ms": 398,
+      "checked_at": "2026-12-29T04:56:00+08:00"
     },
     {
-      "prefix": "https://gh-proxy.com/",
-      "host": "gh-proxy.com",
-      "speed_kbps": 292.6,
+      "prefix": "https://cfgh.ikgy.top/",
+      "host": "cfgh.ikgy.top",
+      "speed_kbps": 311.5,
       "cors": true,
-      "latency_ms": 437,
-      "checked_at": "2026-12-29T03:56:18+08:00"
+      "latency_ms": 410,
+      "checked_at": "2026-12-29T04:56:00+08:00"
     },
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 274.4,
+      "speed_kbps": 283.7,
       "cors": true,
-      "latency_ms": 466,
-      "checked_at": "2026-12-29T03:56:18+08:00"
+      "latency_ms": 451,
+      "checked_at": "2026-12-29T04:56:00+08:00"
     },
     {
-      "prefix": "https://gh.07150721.xyz/",
-      "host": "gh.07150721.xyz",
-      "speed_kbps": 211.0,
+      "prefix": "https://gh-proxy.com/",
+      "host": "gh-proxy.com",
+      "speed_kbps": 275.2,
       "cors": true,
-      "latency_ms": 606,
-      "checked_at": "2026-12-29T03:56:18+08:00"
+      "latency_ms": 465,
+      "checked_at": "2026-12-29T04:56:00+08:00"
     },
     {
-      "prefix": "https://gh.acmsz.top/",
-      "host": "gh.acmsz.top",
-      "speed_kbps": 184.1,
+      "prefix": "https://cdn.akaere.online/",
+      "host": "cdn.akaere.online",
+      "speed_kbps": 161.2,
       "cors": true,
-      "latency_ms": 695,
-      "checked_at": "2026-12-29T03:56:18+08:00"
+      "latency_ms": 794,
+      "checked_at": "2026-12-29T04:56:00+08:00"
     }
   ]
 }
