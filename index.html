@@ -1329,7 +1329,7 @@ function openPlayer(row,v,vi){
 
   /* 启动自动竞速：首选源立即播（不延迟），后台并行探测允许 CORS 的源（各取 96KB 测速），
      未出画面就切到更快的源；探测结果同时作为之后卡顿换线的优先顺序。 */
-  const PROBE_BYTES=98304, PROBE_TIMEOUT=6000;
+  const PROBE_BYTES=65536, PROBE_TIMEOUT=3500;
   function probeOne(url){
     return new Promise(function(resolve){
       const ctrl=new AbortController();
@@ -1385,6 +1385,8 @@ function openPlayer(row,v,vi){
       /* 只有当前线路没测到速度，或另一条明显快 30% 以上才打断重载，避免无谓切来切去 */
       if(cur&&cur.r&&best.r.speed<cur.r.speed*1.3) return;
       tried[best.i]=true;
+      const curT=video.currentTime||0;
+      switchTargetTime=(curT>1&&isFinite(curT))?curT:0;
       srcIdx=best.i;
       pendingAutoPlay=true;
       showToast("已自动切到更快的线路："+sourceLabel(srcIdx));
