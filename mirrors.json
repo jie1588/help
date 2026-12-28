@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-29T01:55:53+08:00",
+  "updated": "2026-12-29T02:09:11+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://gh.07150721.xyz/",
-      "host": "gh.07150721.xyz",
-      "speed_kbps": 148.6,
+      "prefix": "https://cdn.akaere.online/",
+      "host": "cdn.akaere.online",
+      "speed_kbps": 133.8,
       "cors": true,
-      "latency_ms": 861,
-      "checked_at": "2026-12-29T01:55:53+08:00"
+      "latency_ms": 956,
+      "checked_at": "2026-12-29T02:09:11+08:00"
+    },
+    {
+      "prefix": "https://fastgit.cc/",
+      "host": "fastgit.cc",
+      "speed_kbps": 132.8,
+      "cors": true,
+      "latency_ms": 963,
+      "checked_at": "2026-12-29T02:09:11+08:00"
+    },
+    {
+      "prefix": "https://cfgh.ikgy.top/",
+      "host": "cfgh.ikgy.top",
+      "speed_kbps": 132.2,
+      "cors": true,
+      "latency_ms": 967,
+      "checked_at": "2026-12-29T02:09:11+08:00"
+    },
+    {
+      "prefix": "https://ggg.clwap.dpdns.org/",
+      "host": "ggg.clwap.dpdns.org",
+      "speed_kbps": 130.7,
+      "cors": true,
+      "latency_ms": 979,
+      "checked_at": "2026-12-29T02:09:11+08:00"
     },
     {
       "prefix": "https://gg.z321.cc.cd/",
       "host": "gg.z321.cc.cd",
-      "speed_kbps": 123.2,
+      "speed_kbps": 124.0,
       "cors": true,
-      "latency_ms": 1038,
-      "checked_at": "2026-12-29T01:55:53+08:00"
-    },
-    {
-      "prefix": "https://getgit.love8yun.eu.org/",
-      "host": "getgit.love8yun.eu.org",
-      "speed_kbps": 120.1,
-      "cors": true,
-      "latency_ms": 1065,
-      "checked_at": "2026-12-29T01:55:53+08:00"
+      "latency_ms": 1032,
+      "checked_at": "2026-12-29T02:09:11+08:00"
     },
     {
       "prefix": "https://free.cn.eu.org/",
       "host": "free.cn.eu.org",
-      "speed_kbps": 134.5,
+      "speed_kbps": 137.2,
       "cors": false,
-      "latency_ms": 951,
-      "checked_at": "2026-12-29T01:55:53+08:00"
-    },
-    {
-      "prefix": "https://gh.h233.eu.org/",
-      "host": "gh.h233.eu.org",
-      "speed_kbps": 115.5,
-      "cors": true,
-      "latency_ms": 1108,
-      "checked_at": "2026-12-29T01:55:53+08:00"
-    },
-    {
-      "prefix": "https://gh-proxy.com/",
-      "host": "gh-proxy.com",
-      "speed_kbps": 113.6,
-      "cors": true,
-      "latency_ms": 1126,
-      "checked_at": "2026-12-29T01:55:53+08:00"
+      "latency_ms": 932,
+      "checked_at": "2026-12-29T02:09:11+08:00"
     }
   ]
 }
