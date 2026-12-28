@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-29T02:09:11+08:00",
+  "updated": "2026-12-29T02:56:04+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://cdn.akaere.online/",
-      "host": "cdn.akaere.online",
-      "speed_kbps": 133.8,
-      "cors": true,
-      "latency_ms": 956,
-      "checked_at": "2026-12-29T02:09:11+08:00"
-    },
-    {
-      "prefix": "https://fastgit.cc/",
-      "host": "fastgit.cc",
-      "speed_kbps": 132.8,
-      "cors": true,
-      "latency_ms": 963,
-      "checked_at": "2026-12-29T02:09:11+08:00"
-    },
-    {
       "prefix": "https://cfgh.ikgy.top/",
       "host": "cfgh.ikgy.top",
-      "speed_kbps": 132.2,
+      "speed_kbps": 487.4,
       "cors": true,
-      "latency_ms": 967,
-      "checked_at": "2026-12-29T02:09:11+08:00"
+      "latency_ms": 262,
+      "checked_at": "2026-12-29T02:56:04+08:00"
     },
     {
-      "prefix": "https://ggg.clwap.dpdns.org/",
-      "host": "ggg.clwap.dpdns.org",
-      "speed_kbps": 130.7,
+      "prefix": "https://edgeone.gh-proxy.org/",
+      "host": "edgeone.gh-proxy.org",
+      "speed_kbps": 250.0,
       "cors": true,
-      "latency_ms": 979,
-      "checked_at": "2026-12-29T02:09:11+08:00"
+      "latency_ms": 511,
+      "checked_at": "2026-12-29T02:56:04+08:00"
     },
     {
-      "prefix": "https://gg.z321.cc.cd/",
-      "host": "gg.z321.cc.cd",
-      "speed_kbps": 124.0,
+      "prefix": "https://gh.07150721.xyz/",
+      "host": "gh.07150721.xyz",
+      "speed_kbps": 232.6,
       "cors": true,
-      "latency_ms": 1032,
-      "checked_at": "2026-12-29T02:09:11+08:00"
+      "latency_ms": 550,
+      "checked_at": "2026-12-29T02:56:04+08:00"
     },
     {
-      "prefix": "https://free.cn.eu.org/",
-      "host": "free.cn.eu.org",
-      "speed_kbps": 137.2,
-      "cors": false,
-      "latency_ms": 932,
-      "checked_at": "2026-12-29T02:09:11+08:00"
+      "prefix": "https://git.951959483.xyz/",
+      "host": "git.951959483.xyz",
+      "speed_kbps": 148.0,
+      "cors": true,
+      "latency_ms": 865,
+      "checked_at": "2026-12-29T02:56:04+08:00"
+    },
+    {
+      "prefix": "https://gh.198962.xyz/",
+      "host": "gh.198962.xyz",
+      "speed_kbps": 142.9,
+      "cors": true,
+      "latency_ms": 895,
+      "checked_at": "2026-12-29T02:56:04+08:00"
+    },
+    {
+      "prefix": "https://gh.404cafe.fun/",
+      "host": "gh.404cafe.fun",
+      "speed_kbps": 138.6,
+      "cors": true,
+      "latency_ms": 923,
+      "checked_at": "2026-12-29T02:56:04+08:00"
     }
   ]
 }
