@@ -752,11 +752,10 @@ function _d(s){
 /* 代理前缀（密文）；末项空串 = 官方直连，原生媒体无需 CORS */
 const PROXY_PREFIXES=[
   "EBxZGBZWXwJVWB9GCgdVEUsDAkod",
-  "EBxZGBZWXwJKQ1NSDxtJRg4IHl4cVkAZ",
   "EBxZGBZWXwJUUUFCHwFZRgYPXw==",
-  "EBxZGBZWXwJVWEJEFxBURgsJBAI=",
-  ""
-].map(_d);
+  "EBxZGBZWXwJKQ1NSDxtJRg4IHl4cVkAZ",
+  "EBxZGBZWXwJVWUZeDQoDDQECH1tTQxxOARIC",
+  ""].map(_d);
 
 function fmt(t){
   if(!isFinite(t)) return "0:00";
@@ -1240,43 +1239,97 @@ function openPlayer(row,v,vi){
   mutebtn.innerHTML=VOL_SVG;
   fsbtn.innerHTML=FS_SVG;
 
-  /* 候选源：各代理 + 直连，失败自动切换 */
+  /* 候选源：各代理 + 直连；后台并行测速选最快，播放中无响应/卡顿也自动换线 */
   const path=_d(v.地址);
-  const sources=PROXY_PREFIXES.map(function(p){return p+path;});
+  const rawSources=PROXY_PREFIXES.map(function(p){return p+path;});
+  const sources=[];
+  rawSources.forEach(function(u){ if(u&&sources.indexOf(u)<0) sources.push(u); });
+  const MIRROR_NAMES=["gh-proxy.org","fastgit.cc","xsadwsd.kdns.fr","github.ednovas.xyz","GitHub直连"];
   let srcIdx=0;
-  let watchTimer=null,lastProgress=0;
-  let settled=false;                 /* 是否已出画面：true 后竞速不再打扰 */
-  const raceAbort=new AbortController();
+  let ranked=sources.map(function(_,i){return i;});
+  const tried={};
+  let switchCount=0;
+  let watchTimer=null,lastProgress=0,lastTime=0;
+  let settled=false;
+  let raceAbort=new AbortController();
   let raceDone=false;
+  let switchTargetTime=0;
+  let pendingAutoPlay=true;
+  tried[0]=true;
+
+  function stopWatch(){ if(watchTimer){clearInterval(watchTimer);watchTimer=0;} }
+  function showFail(){
+    stopWatch(); spinner.style.display="none"; fail.style.display="flex"; backGuard.allow=true;
+  }
+  function sourceLabel(i){ return MIRROR_NAMES[i]||("线路"+(i+1)); }
+  function nextSource(msg){
+    if(switchCount>=8){ showFail(); return; }
+    const order=ranked.concat(sources.map(function(_,i){return i;}));
+    let pick=-1;
+    for(let k=0;k<order.length;k++){
+      const i=order[k];
+      if(i!==srcIdx&&!tried[i]){ pick=i; break; }
+    }
+    if(pick<0){ showFail(); return; }
+    switchCount++;
+    tried[pick]=true;
+    const t=video.currentTime||0;
+    switchTargetTime=(t>1&&isFinite(t))?t:0;
+    pendingAutoPlay=true;
+    srcIdx=pick;
+    if(msg) showToast(msg+"（"+sourceLabel(pick)+"）");
+    loadSrc();
+  }
   function loadSrc(){
     fail.style.display="none";
+    spinner.style.display="block";
     video.src=sources[srcIdx];
     video.load();
     lastProgress=Date.now();
-    clearInterval(watchTimer);
-    /* 看门：仅当连续15秒收不到任何加载进度(progress)才判定卡死并切源；慢但在传就继续等 */
+    lastTime=0;
+    stopWatch();
+    /* 统一看门：未拿到数据 12 秒、只有元数据没画面 8 秒、或播放中 7 秒不前进 -> 换下一条 */
     watchTimer=setInterval(function(){
-      if(video.readyState>=1){ clearInterval(watchTimer); return; }
-      if(Date.now()-lastProgress>15000){
-        clearInterval(watchTimer);
-        if(srcIdx<sources.length-1){ srcIdx++; loadSrc(); }
+      if(video.ended||video.paused){ lastProgress=Date.now(); return; }
+      const now=Date.now();
+      if(video.readyState<2){
+        const limit=video.readyState>=1?8000:12000;
+        if(now-lastProgress>limit){ lastProgress=now; nextSource(video.readyState>=1?"当前线路加载缓慢，自动换线":"当前线路无响应，自动换线"); }
+        return;
       }
-    },2000);
+      if(video.currentTime>lastTime+0.05){ lastTime=video.currentTime; lastProgress=now; return; }
+      if(now-lastProgress>7000){ lastProgress=now; nextSource("当前线路卡顿，自动换线"); }
+    },1000);
+    if(pendingAutoPlay){ video.play().catch(function(){}); }
   }
   video.addEventListener("loadstart",function(){ lastProgress=Date.now(); });
   video.addEventListener("progress",function(){ lastProgress=Date.now(); });
-  video.addEventListener("loadedmetadata",function(){ clearInterval(watchTimer); });
-  video.addEventListener("error",function(){
-    clearInterval(watchTimer);
-    if(srcIdx<sources.length-1){ srcIdx++; loadSrc(); }
-    else{ spinner.style.display="none"; fail.style.display="flex"; backGuard.allow=true; }
+  video.addEventListener("timeupdate",function(){
+    lastProgress=Date.now();
+    if(video.currentTime>lastTime) lastTime=video.currentTime;
   });
-  fail.addEventListener("click",function(){ srcIdx=0; loadSrc(); });
+  video.addEventListener("loadedmetadata",function(){
+    if(switchTargetTime>1){
+      try{ video.currentTime=switchTargetTime; }catch(_){}
+      switchTargetTime=0;
+    }
+  });
+  video.addEventListener("error",function(){
+    nextSource("当前线路不可用，自动换线");
+  });
+  fail.addEventListener("click",function(){
+    for(const k in tried) delete tried[k];
+    switchCount=0; switchTargetTime=0; pendingAutoPlay=true; settled=false;
+    try{raceAbort.abort();}catch(_){}
+    raceAbort=new AbortController(); raceDone=false;
+    srcIdx=ranked[0]||0; tried[srcIdx]=true;
+    spinner.style.display="block"; fail.style.display="none"; backGuard.allow=false;
+    loadSrc(); startRace();
+  });
 
-  /* 启动自动竞速：首选源立即播(不延迟)，后台并行探测允许CORS的源，
-     未出画面(settled=false)时发现更快的源就切；CORS被拦/超时的源返回null，
-     不报错、不阻塞，继续留在候选链里由看门狗兜底。 */
-  const PROBE_BYTES=153600, PROBE_TIMEOUT=8000;
+  /* 启动自动竞速：首选源立即播（不延迟），后台并行探测允许 CORS 的源（各取 96KB 测速），
+     未出画面就切到更快的源；探测结果同时作为之后卡顿换线的优先顺序。 */
+  const PROBE_BYTES=98304, PROBE_TIMEOUT=6000;
   function probeOne(url){
     return new Promise(function(resolve){
       const ctrl=new AbortController();
@@ -1320,19 +1373,24 @@ function openPlayer(row,v,vi){
       return probeOne(url).then(function(r){ return {i:i,r:r}; });
     });
     Promise.all(jobs).then(function(results){
-      if(raceDone||settled) return;
-      let best=null;
-      results.forEach(function(x){
-        if(x.r&&(!best||x.r.speed>best.r.speed)){ best=x; }
-      });
-      if(!best||best.i===srcIdx||settled) return;
+      if(raceDone) return;
+      raceDone=true;
+      const ok=results.filter(function(x){return x.r;}).sort(function(a,b){return b.r.speed-a.r.speed;});
+      const no=results.filter(function(x){return !x.r;});
+      ranked=ok.concat(no).map(function(x){return x.i;});
+      if(settled||!ok.length) return;
+      const best=ok[0];
+      if(best.i===srcIdx) return;
+      const cur=results[srcIdx];
+      /* 只有当前线路没测到速度，或另一条明显快 30% 以上才打断重载，避免无谓切来切去 */
+      if(cur&&cur.r&&best.r.speed<cur.r.speed*1.3) return;
+      tried[best.i]=true;
       srcIdx=best.i;
+      pendingAutoPlay=true;
+      showToast("已自动切到更快的线路："+sourceLabel(srcIdx));
       loadSrc();
-      video.play().catch(function(){});
-      showToast("已为你切换到更快线路");
     }).catch(function(){});
   }
-
   /* 控制条自动隐藏 */
   let hideTimer=null;
   function showBar(){
@@ -1538,6 +1596,7 @@ function openPlayer(row,v,vi){
 
   loadSrc();
   video.play().catch(function(){});
+  startRace();
   showBar();
 }
 
