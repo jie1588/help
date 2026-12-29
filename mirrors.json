@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-29T15:56:21+08:00",
+  "updated": "2026-12-29T16:55:58+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://edgeone.gh-proxy.org/",
-      "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 192.7,
+      "prefix": "https://gh-proxy.com/",
+      "host": "gh-proxy.com",
+      "speed_kbps": 172.1,
       "cors": true,
-      "latency_ms": 664,
-      "checked_at": "2026-12-29T15:56:21+08:00"
+      "latency_ms": 743,
+      "checked_at": "2026-12-29T16:55:58+08:00"
     },
     {
-      "prefix": "https://gh.acmsz.top/",
-      "host": "gh.acmsz.top",
-      "speed_kbps": 131.8,
+      "prefix": "https://gh.07150721.xyz/",
+      "host": "gh.07150721.xyz",
+      "speed_kbps": 140.8,
       "cors": true,
-      "latency_ms": 971,
-      "checked_at": "2026-12-29T15:56:21+08:00"
+      "latency_ms": 909,
+      "checked_at": "2026-12-29T16:55:58+08:00"
     },
     {
       "prefix": "https://cdn.akaere.online/",
       "host": "cdn.akaere.online",
-      "speed_kbps": 91.4,
+      "speed_kbps": 110.4,
       "cors": true,
-      "latency_ms": 1399,
-      "checked_at": "2026-12-29T15:56:21+08:00"
+      "latency_ms": 1159,
+      "checked_at": "2026-12-29T16:55:58+08:00"
     },
     {
-      "prefix": "https://down.mxw.xx.kg/",
-      "host": "down.mxw.xx.kg",
-      "speed_kbps": 83.5,
+      "prefix": "https://gg.z321.cc.cd/",
+      "host": "gg.z321.cc.cd",
+      "speed_kbps": 98.1,
       "cors": true,
-      "latency_ms": 1532,
-      "checked_at": "2026-12-29T15:56:21+08:00"
+      "latency_ms": 1305,
+      "checked_at": "2026-12-29T16:55:58+08:00"
     },
     {
-      "prefix": "https://free.cn.eu.org/",
-      "host": "free.cn.eu.org",
-      "speed_kbps": 90.5,
-      "cors": false,
-      "latency_ms": 1414,
-      "checked_at": "2026-12-29T15:56:21+08:00"
+      "prefix": "https://ggg.clwap.dpdns.org/",
+      "host": "ggg.clwap.dpdns.org",
+      "speed_kbps": 82.1,
+      "cors": true,
+      "latency_ms": 1559,
+      "checked_at": "2026-12-29T16:55:58+08:00"
     },
     {
       "prefix": "https://gh-proxy.org/",
       "host": "gh-proxy.org",
-      "speed_kbps": 77.5,
+      "speed_kbps": 80.9,
       "cors": true,
-      "latency_ms": 1651,
-      "checked_at": "2026-12-29T15:56:21+08:00"
+      "latency_ms": 1581,
+      "checked_at": "2026-12-29T16:55:58+08:00"
     }
   ]
 }
