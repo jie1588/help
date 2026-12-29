@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-29T18:56:24+08:00",
+  "updated": "2026-12-29T19:56:24+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://fastgit.cc/",
-      "host": "fastgit.cc",
-      "speed_kbps": 110.0,
+      "prefix": "https://edgeone.gh-proxy.org/",
+      "host": "edgeone.gh-proxy.org",
+      "speed_kbps": 195.6,
       "cors": true,
-      "latency_ms": 1163,
-      "checked_at": "2026-12-29T18:56:24+08:00"
-    },
-    {
-      "prefix": "https://gh-proxy.org/",
-      "host": "gh-proxy.org",
-      "speed_kbps": 106.9,
-      "cors": true,
-      "latency_ms": 1197,
-      "checked_at": "2026-12-29T18:56:24+08:00"
-    },
-    {
-      "prefix": "https://gg.z321.cc.cd/",
-      "host": "gg.z321.cc.cd",
-      "speed_kbps": 101.3,
-      "cors": true,
-      "latency_ms": 1263,
-      "checked_at": "2026-12-29T18:56:24+08:00"
-    },
-    {
-      "prefix": "https://gh.monlor.com/",
-      "host": "gh.monlor.com",
-      "speed_kbps": 100.9,
-      "cors": true,
-      "latency_ms": 1269,
-      "checked_at": "2026-12-29T18:56:24+08:00"
+      "latency_ms": 654,
+      "checked_at": "2026-12-29T19:56:24+08:00"
     },
     {
       "prefix": "https://gh-proxy.com/",
       "host": "gh-proxy.com",
-      "speed_kbps": 93.2,
+      "speed_kbps": 90.2,
       "cors": true,
-      "latency_ms": 1373,
-      "checked_at": "2026-12-29T18:56:24+08:00"
+      "latency_ms": 1419,
+      "checked_at": "2026-12-29T19:56:24+08:00"
     },
     {
-      "prefix": "https://ggg.clwap.dpdns.org/",
-      "host": "ggg.clwap.dpdns.org",
-      "speed_kbps": 90.6,
+      "prefix": "https://gh.acmsz.top/",
+      "host": "gh.acmsz.top",
+      "speed_kbps": 84.3,
       "cors": true,
-      "latency_ms": 1413,
-      "checked_at": "2026-12-29T18:56:24+08:00"
+      "latency_ms": 1518,
+      "checked_at": "2026-12-29T19:56:24+08:00"
+    },
+    {
+      "prefix": "https://free.cn.eu.org/",
+      "host": "free.cn.eu.org",
+      "speed_kbps": 89.9,
+      "cors": false,
+      "latency_ms": 1423,
+      "checked_at": "2026-12-29T19:56:24+08:00"
+    },
+    {
+      "prefix": "https://gh.monlor.com/",
+      "host": "gh.monlor.com",
+      "speed_kbps": 73.2,
+      "cors": true,
+      "latency_ms": 1749,
+      "checked_at": "2026-12-29T19:56:24+08:00"
+    },
+    {
+      "prefix": "https://ghm.078465.xyz/",
+      "host": "ghm.078465.xyz",
+      "speed_kbps": 70.7,
+      "cors": true,
+      "latency_ms": 1810,
+      "checked_at": "2026-12-29T19:56:24+08:00"
     }
   ]
 }
