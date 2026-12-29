@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-30T04:55:30+08:00",
+  "updated": "2026-12-30T05:55:42+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://github.tbap.top/",
-      "host": "github.tbap.top",
-      "speed_kbps": 565.4,
-      "cors": false,
-      "latency_ms": 226,
-      "checked_at": "2026-12-30T04:55:30+08:00"
-    },
-    {
-      "prefix": "https://gh-proxy.com/",
-      "host": "gh-proxy.com",
-      "speed_kbps": 431.7,
+      "prefix": "https://gh.qfmc0721.cc.cd/",
+      "host": "gh.qfmc0721.cc.cd",
+      "speed_kbps": 367.6,
       "cors": true,
-      "latency_ms": 296,
-      "checked_at": "2026-12-30T04:55:30+08:00"
-    },
-    {
-      "prefix": "https://ghproxy.felicity.land/",
-      "host": "ghproxy.felicity.land",
-      "speed_kbps": 342.3,
-      "cors": true,
-      "latency_ms": 373,
-      "checked_at": "2026-12-30T04:55:30+08:00"
-    },
-    {
-      "prefix": "https://gh.07150721.xyz/",
-      "host": "gh.07150721.xyz",
-      "speed_kbps": 225.7,
-      "cors": true,
-      "latency_ms": 567,
-      "checked_at": "2026-12-30T04:55:30+08:00"
-    },
-    {
-      "prefix": "https://gh.dpik.top/",
-      "host": "gh.dpik.top",
-      "speed_kbps": 221.8,
-      "cors": false,
-      "latency_ms": 577,
-      "checked_at": "2026-12-30T04:55:30+08:00"
+      "latency_ms": 348,
+      "checked_at": "2026-12-30T05:55:42+08:00"
     },
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 193.0,
+      "speed_kbps": 290.5,
       "cors": true,
-      "latency_ms": 663,
-      "checked_at": "2026-12-30T04:55:30+08:00"
+      "latency_ms": 440,
+      "checked_at": "2026-12-30T05:55:42+08:00"
+    },
+    {
+      "prefix": "https://gh-proxy.com/",
+      "host": "gh-proxy.com",
+      "speed_kbps": 214.8,
+      "cors": true,
+      "latency_ms": 595,
+      "checked_at": "2026-12-30T05:55:42+08:00"
+    },
+    {
+      "prefix": "https://ghproxy.felicity.land/",
+      "host": "ghproxy.felicity.land",
+      "speed_kbps": 160.3,
+      "cors": true,
+      "latency_ms": 798,
+      "checked_at": "2026-12-30T05:55:42+08:00"
+    },
+    {
+      "prefix": "https://gh.acmsz.top/",
+      "host": "gh.acmsz.top",
+      "speed_kbps": 157.4,
+      "cors": true,
+      "latency_ms": 813,
+      "checked_at": "2026-12-30T05:55:42+08:00"
+    },
+    {
+      "prefix": "https://gh.dpik.top/",
+      "host": "gh.dpik.top",
+      "speed_kbps": 170.4,
+      "cors": false,
+      "latency_ms": 751,
+      "checked_at": "2026-12-30T05:55:42+08:00"
     }
   ]
 }
