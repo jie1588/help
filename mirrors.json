@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-29T12:56:33+08:00",
+  "updated": "2026-12-29T13:56:26+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 244.3,
+      "speed_kbps": 268.8,
       "cors": true,
-      "latency_ms": 523,
-      "checked_at": "2026-12-29T12:56:33+08:00"
+      "latency_ms": 476,
+      "checked_at": "2026-12-29T13:56:26+08:00"
     },
     {
       "prefix": "https://gh.acmsz.top/",
       "host": "gh.acmsz.top",
-      "speed_kbps": 165.0,
+      "speed_kbps": 126.3,
       "cors": true,
-      "latency_ms": 775,
-      "checked_at": "2026-12-29T12:56:33+08:00"
+      "latency_ms": 1013,
+      "checked_at": "2026-12-29T13:56:26+08:00"
     },
     {
-      "prefix": "https://gg.z321.cc.cd/",
-      "host": "gg.z321.cc.cd",
-      "speed_kbps": 68.8,
+      "prefix": "https://gh.198962.xyz/",
+      "host": "gh.198962.xyz",
+      "speed_kbps": 88.4,
       "cors": true,
-      "latency_ms": 1861,
-      "checked_at": "2026-12-29T12:56:33+08:00"
+      "latency_ms": 1448,
+      "checked_at": "2026-12-29T13:56:26+08:00"
     },
     {
-      "prefix": "https://fastgit.cc/",
-      "host": "fastgit.cc",
-      "speed_kbps": 60.2,
+      "prefix": "https://gh-proxy.org/",
+      "host": "gh-proxy.org",
+      "speed_kbps": 76.8,
       "cors": true,
-      "latency_ms": 2126,
-      "checked_at": "2026-12-29T12:56:33+08:00"
+      "latency_ms": 1666,
+      "checked_at": "2026-12-29T13:56:26+08:00"
     },
     {
       "prefix": "https://gh.07150721.xyz/",
       "host": "gh.07150721.xyz",
-      "speed_kbps": 59.2,
+      "speed_kbps": 73.6,
       "cors": true,
-      "latency_ms": 2163,
-      "checked_at": "2026-12-29T12:56:33+08:00"
+      "latency_ms": 1739,
+      "checked_at": "2026-12-29T13:56:26+08:00"
     },
     {
-      "prefix": "https://getgit.love8yun.eu.org/",
-      "host": "getgit.love8yun.eu.org",
-      "speed_kbps": 58.5,
+      "prefix": "https://down.mxw.xx.kg/",
+      "host": "down.mxw.xx.kg",
+      "speed_kbps": 71.1,
       "cors": true,
-      "latency_ms": 2187,
-      "checked_at": "2026-12-29T12:56:33+08:00"
+      "latency_ms": 1801,
+      "checked_at": "2026-12-29T13:56:26+08:00"
     }
   ]
 }
