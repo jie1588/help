@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-30T07:56:24+08:00",
+  "updated": "2026-12-30T08:56:29+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://gh.qfmc0721.cc.cd/",
       "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 399.6,
-      "cors": true,
-      "latency_ms": 320,
-      "checked_at": "2026-12-30T07:56:24+08:00"
-    },
-    {
-      "prefix": "https://cfgh.ikgy.top/",
-      "host": "cfgh.ikgy.top",
-      "speed_kbps": 370.1,
+      "speed_kbps": 370.5,
       "cors": true,
       "latency_ms": 345,
-      "checked_at": "2026-12-30T07:56:24+08:00"
+      "checked_at": "2026-12-30T08:56:29+08:00"
     },
     {
       "prefix": "https://ghproxy.felicity.land/",
       "host": "ghproxy.felicity.land",
-      "speed_kbps": 358.6,
+      "speed_kbps": 278.3,
       "cors": true,
-      "latency_ms": 356,
-      "checked_at": "2026-12-30T07:56:24+08:00"
+      "latency_ms": 460,
+      "checked_at": "2026-12-30T08:56:29+08:00"
     },
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 283.3,
+      "speed_kbps": 255.4,
       "cors": true,
-      "latency_ms": 451,
-      "checked_at": "2026-12-30T07:56:24+08:00"
+      "latency_ms": 501,
+      "checked_at": "2026-12-30T08:56:29+08:00"
     },
     {
-      "prefix": "https://gh-proxy.com/",
-      "host": "gh-proxy.com",
-      "speed_kbps": 166.2,
+      "prefix": "https://gh.07150721.xyz/",
+      "host": "gh.07150721.xyz",
+      "speed_kbps": 228.3,
       "cors": true,
-      "latency_ms": 770,
-      "checked_at": "2026-12-30T07:56:24+08:00"
+      "latency_ms": 560,
+      "checked_at": "2026-12-30T08:56:29+08:00"
     },
     {
-      "prefix": "https://getgit.love8yun.eu.org/",
-      "host": "getgit.love8yun.eu.org",
-      "speed_kbps": 137.0,
+      "prefix": "https://cfgh.ikgy.top/",
+      "host": "cfgh.ikgy.top",
+      "speed_kbps": 204.0,
       "cors": true,
-      "latency_ms": 934,
-      "checked_at": "2026-12-30T07:56:24+08:00"
+      "latency_ms": 627,
+      "checked_at": "2026-12-30T08:56:29+08:00"
+    },
+    {
+      "prefix": "https://fastgit.cc/",
+      "host": "fastgit.cc",
+      "speed_kbps": 156.5,
+      "cors": true,
+      "latency_ms": 817,
+      "checked_at": "2026-12-30T08:56:29+08:00"
     }
   ]
 }
