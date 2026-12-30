@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-30T22:56:49+08:00",
+  "updated": "2026-12-30T23:57:10+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://edgeone.gh-proxy.org/",
-      "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 261.2,
-      "cors": true,
-      "latency_ms": 490,
-      "checked_at": "2026-12-30T22:56:49+08:00"
-    },
-    {
       "prefix": "https://gh.acmsz.top/",
       "host": "gh.acmsz.top",
-      "speed_kbps": 182.4,
+      "speed_kbps": 118.2,
       "cors": true,
-      "latency_ms": 701,
-      "checked_at": "2026-12-30T22:56:49+08:00"
+      "latency_ms": 1082,
+      "checked_at": "2026-12-30T23:57:10+08:00"
     },
     {
-      "prefix": "https://getgit.love8yun.eu.org/",
-      "host": "getgit.love8yun.eu.org",
-      "speed_kbps": 81.5,
-      "cors": true,
-      "latency_ms": 1570,
-      "checked_at": "2026-12-30T22:56:49+08:00"
-    },
-    {
-      "prefix": "https://fastgit.cc/",
-      "host": "fastgit.cc",
-      "speed_kbps": 63.7,
-      "cors": true,
-      "latency_ms": 2008,
-      "checked_at": "2026-12-30T22:56:49+08:00"
+      "prefix": "https://gh.padao.fun/",
+      "host": "gh.padao.fun",
+      "speed_kbps": 107.8,
+      "cors": false,
+      "latency_ms": 1187,
+      "checked_at": "2026-12-30T23:57:10+08:00"
     },
     {
       "prefix": "https://gh-proxy.org/",
       "host": "gh-proxy.org",
-      "speed_kbps": 63.2,
+      "speed_kbps": 63.9,
       "cors": true,
-      "latency_ms": 2026,
-      "checked_at": "2026-12-30T22:56:49+08:00"
+      "latency_ms": 2002,
+      "checked_at": "2026-12-30T23:57:10+08:00"
     },
     {
-      "prefix": "https://free.cn.eu.org/",
-      "host": "free.cn.eu.org",
-      "speed_kbps": 57.7,
-      "cors": false,
-      "latency_ms": 2218,
-      "checked_at": "2026-12-30T22:56:49+08:00"
+      "prefix": "https://cfgh.ikgy.top/",
+      "host": "cfgh.ikgy.top",
+      "speed_kbps": 62.8,
+      "cors": true,
+      "latency_ms": 2037,
+      "checked_at": "2026-12-30T23:57:10+08:00"
+    },
+    {
+      "prefix": "https://github.ihnic.com/",
+      "host": "github.ihnic.com",
+      "speed_kbps": 62.6,
+      "cors": true,
+      "latency_ms": 2046,
+      "checked_at": "2026-12-30T23:57:10+08:00"
+    },
+    {
+      "prefix": "https://ggg.clwap.dpdns.org/",
+      "host": "ggg.clwap.dpdns.org",
+      "speed_kbps": 55.0,
+      "cors": true,
+      "latency_ms": 2327,
+      "checked_at": "2026-12-30T23:57:10+08:00"
     }
   ]
 }
