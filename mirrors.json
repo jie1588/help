@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-30T12:56:06+08:00",
+  "updated": "2026-12-30T13:56:32+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://gh.qfmc0721.cc.cd/",
       "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 286.4,
+      "speed_kbps": 387.7,
       "cors": true,
-      "latency_ms": 446,
-      "checked_at": "2026-12-30T12:56:06+08:00"
+      "latency_ms": 330,
+      "checked_at": "2026-12-30T13:56:32+08:00"
+    },
+    {
+      "prefix": "https://cfgh.ikgy.top/",
+      "host": "cfgh.ikgy.top",
+      "speed_kbps": 294.3,
+      "cors": true,
+      "latency_ms": 434,
+      "checked_at": "2026-12-30T13:56:32+08:00"
     },
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 155.8,
+      "speed_kbps": 278.6,
       "cors": true,
-      "latency_ms": 821,
-      "checked_at": "2026-12-30T12:56:06+08:00"
+      "latency_ms": 459,
+      "checked_at": "2026-12-30T13:56:32+08:00"
     },
     {
-      "prefix": "https://gh.catmak.name/",
-      "host": "gh.catmak.name",
-      "speed_kbps": 106.5,
-      "cors": false,
-      "latency_ms": 1201,
-      "checked_at": "2026-12-30T12:56:06+08:00"
+      "prefix": "https://gh.acmsz.top/",
+      "host": "gh.acmsz.top",
+      "speed_kbps": 135.2,
+      "cors": true,
+      "latency_ms": 946,
+      "checked_at": "2026-12-30T13:56:32+08:00"
     },
     {
-      "prefix": "https://cdn.akaere.online/",
-      "host": "cdn.akaere.online",
-      "speed_kbps": 84.8,
+      "prefix": "https://gh.996986.xyz/",
+      "host": "gh.996986.xyz",
+      "speed_kbps": 112.0,
       "cors": true,
-      "latency_ms": 1509,
-      "checked_at": "2026-12-30T12:56:06+08:00"
+      "latency_ms": 1142,
+      "checked_at": "2026-12-30T13:56:32+08:00"
     },
     {
       "prefix": "https://ghm.078465.xyz/",
       "host": "ghm.078465.xyz",
-      "speed_kbps": 84.8,
+      "speed_kbps": 91.4,
       "cors": true,
-      "latency_ms": 1509,
-      "checked_at": "2026-12-30T12:56:06+08:00"
-    },
-    {
-      "prefix": "https://gh.chjina.com/",
-      "host": "gh.chjina.com",
-      "speed_kbps": 92.9,
-      "cors": false,
-      "latency_ms": 1377,
-      "checked_at": "2026-12-30T12:56:06+08:00"
+      "latency_ms": 1399,
+      "checked_at": "2026-12-30T13:56:32+08:00"
     }
   ]
 }
