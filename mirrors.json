@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-30T23:57:10+08:00",
+  "updated": "2026-12-31T00:56:21+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
+      "prefix": "https://gh.qfmc0721.cc.cd/",
+      "host": "gh.qfmc0721.cc.cd",
+      "speed_kbps": 376.4,
+      "cors": true,
+      "latency_ms": 340,
+      "checked_at": "2026-12-31T00:56:21+08:00"
+    },
+    {
       "prefix": "https://gh.acmsz.top/",
       "host": "gh.acmsz.top",
-      "speed_kbps": 118.2,
+      "speed_kbps": 168.5,
       "cors": true,
-      "latency_ms": 1082,
-      "checked_at": "2026-12-30T23:57:10+08:00"
+      "latency_ms": 759,
+      "checked_at": "2026-12-31T00:56:21+08:00"
     },
     {
-      "prefix": "https://gh.padao.fun/",
-      "host": "gh.padao.fun",
-      "speed_kbps": 107.8,
-      "cors": false,
-      "latency_ms": 1187,
-      "checked_at": "2026-12-30T23:57:10+08:00"
-    },
-    {
-      "prefix": "https://gh-proxy.org/",
-      "host": "gh-proxy.org",
-      "speed_kbps": 63.9,
+      "prefix": "https://cdn.akaere.online/",
+      "host": "cdn.akaere.online",
+      "speed_kbps": 118.4,
       "cors": true,
-      "latency_ms": 2002,
-      "checked_at": "2026-12-30T23:57:10+08:00"
+      "latency_ms": 1081,
+      "checked_at": "2026-12-31T00:56:21+08:00"
     },
     {
       "prefix": "https://cfgh.ikgy.top/",
       "host": "cfgh.ikgy.top",
-      "speed_kbps": 62.8,
+      "speed_kbps": 91.2,
       "cors": true,
-      "latency_ms": 2037,
-      "checked_at": "2026-12-30T23:57:10+08:00"
+      "latency_ms": 1403,
+      "checked_at": "2026-12-31T00:56:21+08:00"
     },
     {
-      "prefix": "https://github.ihnic.com/",
-      "host": "github.ihnic.com",
-      "speed_kbps": 62.6,
-      "cors": true,
-      "latency_ms": 2046,
-      "checked_at": "2026-12-30T23:57:10+08:00"
+      "prefix": "https://gh.padao.fun/",
+      "host": "gh.padao.fun",
+      "speed_kbps": 86.9,
+      "cors": false,
+      "latency_ms": 1473,
+      "checked_at": "2026-12-31T00:56:21+08:00"
     },
     {
       "prefix": "https://ggg.clwap.dpdns.org/",
       "host": "ggg.clwap.dpdns.org",
-      "speed_kbps": 55.0,
+      "speed_kbps": 72.4,
       "cors": true,
-      "latency_ms": 2327,
-      "checked_at": "2026-12-30T23:57:10+08:00"
+      "latency_ms": 1769,
+      "checked_at": "2026-12-31T00:56:21+08:00"
     }
   ]
 }
