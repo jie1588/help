@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-31T09:56:03+08:00",
+  "updated": "2026-12-31T10:56:11+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://edgeone.gh-proxy.org/",
-      "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 295.2,
-      "cors": true,
-      "latency_ms": 433,
-      "checked_at": "2026-12-31T09:56:03+08:00"
-    },
-    {
       "prefix": "https://gh.qfmc0721.cc.cd/",
       "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 268.9,
+      "speed_kbps": 318.8,
       "cors": true,
-      "latency_ms": 476,
-      "checked_at": "2026-12-31T09:56:03+08:00"
+      "latency_ms": 401,
+      "checked_at": "2026-12-31T10:56:11+08:00"
     },
     {
-      "prefix": "https://gh-proxy.com/",
-      "host": "gh-proxy.com",
-      "speed_kbps": 185.1,
+      "prefix": "https://edgeone.gh-proxy.org/",
+      "host": "edgeone.gh-proxy.org",
+      "speed_kbps": 232.9,
       "cors": true,
-      "latency_ms": 691,
-      "checked_at": "2026-12-31T09:56:03+08:00"
+      "latency_ms": 549,
+      "checked_at": "2026-12-31T10:56:11+08:00"
     },
     {
       "prefix": "https://gh.acmsz.top/",
       "host": "gh.acmsz.top",
-      "speed_kbps": 154.4,
+      "speed_kbps": 207.7,
       "cors": true,
-      "latency_ms": 829,
-      "checked_at": "2026-12-31T09:56:03+08:00"
+      "latency_ms": 616,
+      "checked_at": "2026-12-31T10:56:11+08:00"
     },
     {
-      "prefix": "https://getgit.love8yun.eu.org/",
-      "host": "getgit.love8yun.eu.org",
-      "speed_kbps": 136.0,
+      "prefix": "https://gh.404cafe.fun/",
+      "host": "gh.404cafe.fun",
+      "speed_kbps": 140.8,
       "cors": true,
-      "latency_ms": 941,
-      "checked_at": "2026-12-31T09:56:03+08:00"
+      "latency_ms": 908,
+      "checked_at": "2026-12-31T10:56:11+08:00"
     },
     {
-      "prefix": "https://gh-proxy.org/",
-      "host": "gh-proxy.org",
-      "speed_kbps": 130.8,
+      "prefix": "https://gh.198962.xyz/",
+      "host": "gh.198962.xyz",
+      "speed_kbps": 129.9,
       "cors": true,
-      "latency_ms": 978,
-      "checked_at": "2026-12-31T09:56:03+08:00"
+      "latency_ms": 985,
+      "checked_at": "2026-12-31T10:56:11+08:00"
+    },
+    {
+      "prefix": "https://free.cn.eu.org/",
+      "host": "free.cn.eu.org",
+      "speed_kbps": 140.4,
+      "cors": false,
+      "latency_ms": 911,
+      "checked_at": "2026-12-31T10:56:11+08:00"
     }
   ]
 }
