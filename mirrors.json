@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-31T21:56:34+08:00",
+  "updated": "2026-12-31T22:56:47+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://edgeone.gh-proxy.org/",
-      "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 210.7,
-      "cors": true,
-      "latency_ms": 607,
-      "checked_at": "2026-12-31T21:56:34+08:00"
-    },
-    {
-      "prefix": "https://gh.monlor.com/",
-      "host": "gh.monlor.com",
-      "speed_kbps": 93.7,
-      "cors": true,
-      "latency_ms": 1366,
-      "checked_at": "2026-12-31T21:56:34+08:00"
-    },
-    {
       "prefix": "https://gh.padao.fun/",
       "host": "gh.padao.fun",
-      "speed_kbps": 98.1,
+      "speed_kbps": 119.0,
       "cors": false,
-      "latency_ms": 1304,
-      "checked_at": "2026-12-31T21:56:34+08:00"
+      "latency_ms": 1075,
+      "checked_at": "2026-12-31T22:56:47+08:00"
     },
     {
-      "prefix": "https://gh.07150721.xyz/",
-      "host": "gh.07150721.xyz",
-      "speed_kbps": 82.4,
+      "prefix": "https://gh.404cafe.fun/",
+      "host": "gh.404cafe.fun",
+      "speed_kbps": 73.3,
       "cors": true,
-      "latency_ms": 1554,
-      "checked_at": "2026-12-31T21:56:34+08:00"
+      "latency_ms": 1747,
+      "checked_at": "2026-12-31T22:56:47+08:00"
     },
     {
-      "prefix": "https://free.cn.eu.org/",
-      "host": "free.cn.eu.org",
-      "speed_kbps": 80.9,
-      "cors": false,
-      "latency_ms": 1581,
-      "checked_at": "2026-12-31T21:56:34+08:00"
-    },
-    {
-      "prefix": "https://getgit.love8yun.eu.org/",
-      "host": "getgit.love8yun.eu.org",
-      "speed_kbps": 72.0,
+      "prefix": "https://fastgit.cc/",
+      "host": "fastgit.cc",
+      "speed_kbps": 67.9,
       "cors": true,
-      "latency_ms": 1778,
-      "checked_at": "2026-12-31T21:56:34+08:00"
+      "latency_ms": 1885,
+      "checked_at": "2026-12-31T22:56:47+08:00"
+    },
+    {
+      "prefix": "https://ggg.clwap.dpdns.org/",
+      "host": "ggg.clwap.dpdns.org",
+      "speed_kbps": 60.4,
+      "cors": true,
+      "latency_ms": 2119,
+      "checked_at": "2026-12-31T22:56:47+08:00"
+    },
+    {
+      "prefix": "https://gh-proxy.org/",
+      "host": "gh-proxy.org",
+      "speed_kbps": 58.5,
+      "cors": true,
+      "latency_ms": 2188,
+      "checked_at": "2026-12-31T22:56:47+08:00"
+    },
+    {
+      "prefix": "https://cfgh.ikgy.top/",
+      "host": "cfgh.ikgy.top",
+      "speed_kbps": 58.2,
+      "cors": true,
+      "latency_ms": 2201,
+      "checked_at": "2026-12-31T22:56:47+08:00"
     }
   ]
 }
