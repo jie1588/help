@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-31T12:55:54+08:00",
+  "updated": "2026-12-31T13:56:13+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://gh.qfmc0721.cc.cd/",
-      "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 293.4,
-      "cors": true,
-      "latency_ms": 436,
-      "checked_at": "2026-12-31T12:55:54+08:00"
-    },
-    {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 200.9,
+      "speed_kbps": 174.1,
       "cors": true,
-      "latency_ms": 637,
-      "checked_at": "2026-12-31T12:55:54+08:00"
+      "latency_ms": 735,
+      "checked_at": "2026-12-31T13:56:13+08:00"
     },
     {
-      "prefix": "https://cfgh.ikgy.top/",
-      "host": "cfgh.ikgy.top",
-      "speed_kbps": 179.3,
+      "prefix": "https://gh.qfmc0721.cc.cd/",
+      "host": "gh.qfmc0721.cc.cd",
+      "speed_kbps": 94.0,
       "cors": true,
-      "latency_ms": 714,
-      "checked_at": "2026-12-31T12:55:54+08:00"
-    },
-    {
-      "prefix": "https://gh.noki.eu.org/",
-      "host": "gh.noki.eu.org",
-      "speed_kbps": 113.8,
-      "cors": false,
-      "latency_ms": 1124,
-      "checked_at": "2026-12-31T12:55:54+08:00"
-    },
-    {
-      "prefix": "https://gh.198962.xyz/",
-      "host": "gh.198962.xyz",
-      "speed_kbps": 87.2,
-      "cors": true,
-      "latency_ms": 1468,
-      "checked_at": "2026-12-31T12:55:54+08:00"
+      "latency_ms": 1361,
+      "checked_at": "2026-12-31T13:56:13+08:00"
     },
     {
       "prefix": "https://gh.idayer.com/",
       "host": "gh.idayer.com",
-      "speed_kbps": 83.9,
+      "speed_kbps": 85.1,
       "cors": true,
-      "latency_ms": 1525,
-      "checked_at": "2026-12-31T12:55:54+08:00"
+      "latency_ms": 1503,
+      "checked_at": "2026-12-31T13:56:13+08:00"
+    },
+    {
+      "prefix": "https://ghm.078465.xyz/",
+      "host": "ghm.078465.xyz",
+      "speed_kbps": 81.0,
+      "cors": true,
+      "latency_ms": 1580,
+      "checked_at": "2026-12-31T13:56:13+08:00"
+    },
+    {
+      "prefix": "https://gh.catmak.name/",
+      "host": "gh.catmak.name",
+      "speed_kbps": 90.5,
+      "cors": false,
+      "latency_ms": 1414,
+      "checked_at": "2026-12-31T13:56:13+08:00"
+    },
+    {
+      "prefix": "https://fastgit.cc/",
+      "host": "fastgit.cc",
+      "speed_kbps": 80.2,
+      "cors": true,
+      "latency_ms": 1595,
+      "checked_at": "2026-12-31T13:56:13+08:00"
     }
   ]
 }
