@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-31T08:55:34+08:00",
+  "updated": "2026-12-31T09:56:03+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
+      "prefix": "https://edgeone.gh-proxy.org/",
+      "host": "edgeone.gh-proxy.org",
+      "speed_kbps": 295.2,
+      "cors": true,
+      "latency_ms": 433,
+      "checked_at": "2026-12-31T09:56:03+08:00"
+    },
+    {
       "prefix": "https://gh.qfmc0721.cc.cd/",
       "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 333.4,
+      "speed_kbps": 268.9,
       "cors": true,
-      "latency_ms": 383,
-      "checked_at": "2026-12-31T08:55:34+08:00"
-    },
-    {
-      "prefix": "https://gh.acmsz.top/",
-      "host": "gh.acmsz.top",
-      "speed_kbps": 171.6,
-      "cors": true,
-      "latency_ms": 745,
-      "checked_at": "2026-12-31T08:55:34+08:00"
-    },
-    {
-      "prefix": "https://gh.dpik.top/",
-      "host": "gh.dpik.top",
-      "speed_kbps": 182.1,
-      "cors": false,
-      "latency_ms": 702,
-      "checked_at": "2026-12-31T08:55:34+08:00"
+      "latency_ms": 476,
+      "checked_at": "2026-12-31T09:56:03+08:00"
     },
     {
       "prefix": "https://gh-proxy.com/",
       "host": "gh-proxy.com",
-      "speed_kbps": 154.2,
+      "speed_kbps": 185.1,
       "cors": true,
-      "latency_ms": 830,
-      "checked_at": "2026-12-31T08:55:34+08:00"
+      "latency_ms": 691,
+      "checked_at": "2026-12-31T09:56:03+08:00"
     },
     {
-      "prefix": "https://cdn.akaere.online/",
-      "host": "cdn.akaere.online",
-      "speed_kbps": 132.6,
+      "prefix": "https://gh.acmsz.top/",
+      "host": "gh.acmsz.top",
+      "speed_kbps": 154.4,
       "cors": true,
-      "latency_ms": 965,
-      "checked_at": "2026-12-31T08:55:34+08:00"
+      "latency_ms": 829,
+      "checked_at": "2026-12-31T09:56:03+08:00"
     },
     {
-      "prefix": "https://cors.isteed.cc/",
-      "host": "cors.isteed.cc",
-      "speed_kbps": 129.4,
+      "prefix": "https://getgit.love8yun.eu.org/",
+      "host": "getgit.love8yun.eu.org",
+      "speed_kbps": 136.0,
       "cors": true,
-      "latency_ms": 989,
-      "checked_at": "2026-12-31T08:55:34+08:00"
+      "latency_ms": 941,
+      "checked_at": "2026-12-31T09:56:03+08:00"
+    },
+    {
+      "prefix": "https://gh-proxy.org/",
+      "host": "gh-proxy.org",
+      "speed_kbps": 130.8,
+      "cors": true,
+      "latency_ms": 978,
+      "checked_at": "2026-12-31T09:56:03+08:00"
     }
   ]
 }
