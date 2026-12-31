@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-01T03:56:13+08:00",
+  "updated": "2027-01-01T04:56:31+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://cfgh.ikgy.top/",
       "host": "cfgh.ikgy.top",
-      "speed_kbps": 383.3,
+      "speed_kbps": 462.2,
       "cors": true,
-      "latency_ms": 333,
-      "checked_at": "2027-01-01T03:56:13+08:00"
+      "latency_ms": 276,
+      "checked_at": "2027-01-01T04:56:31+08:00"
     },
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 229.4,
+      "speed_kbps": 291.7,
       "cors": true,
-      "latency_ms": 557,
-      "checked_at": "2027-01-01T03:56:13+08:00"
+      "latency_ms": 438,
+      "checked_at": "2027-01-01T04:56:31+08:00"
     },
     {
       "prefix": "https://gh.acmsz.top/",
       "host": "gh.acmsz.top",
-      "speed_kbps": 149.8,
+      "speed_kbps": 217.9,
       "cors": true,
-      "latency_ms": 854,
-      "checked_at": "2027-01-01T03:56:13+08:00"
+      "latency_ms": 587,
+      "checked_at": "2027-01-01T04:56:31+08:00"
+    },
+    {
+      "prefix": "https://gh-proxy.com/",
+      "host": "gh-proxy.com",
+      "speed_kbps": 170.8,
+      "cors": true,
+      "latency_ms": 749,
+      "checked_at": "2027-01-01T04:56:31+08:00"
+    },
+    {
+      "prefix": "https://github.crdz.eu.org/",
+      "host": "github.crdz.eu.org",
+      "speed_kbps": 144.7,
+      "cors": true,
+      "latency_ms": 884,
+      "checked_at": "2027-01-01T04:56:31+08:00"
     },
     {
       "prefix": "https://mousegithubproxy.cc.cd/",
       "host": "mousegithubproxy.cc.cd",
-      "speed_kbps": 117.5,
+      "speed_kbps": 124.4,
       "cors": true,
-      "latency_ms": 1089,
-      "checked_at": "2027-01-01T03:56:13+08:00"
-    },
-    {
-      "prefix": "https://github.tianrld.top/",
-      "host": "github.tianrld.top",
-      "speed_kbps": 114.9,
-      "cors": true,
-      "latency_ms": 1113,
-      "checked_at": "2027-01-01T03:56:13+08:00"
-    },
-    {
-      "prefix": "https://cdn.akaere.online/",
-      "host": "cdn.akaere.online",
-      "speed_kbps": 102.3,
-      "cors": true,
-      "latency_ms": 1250,
-      "checked_at": "2027-01-01T03:56:13+08:00"
+      "latency_ms": 1028,
+      "checked_at": "2027-01-01T04:56:31+08:00"
     }
   ]
 }
