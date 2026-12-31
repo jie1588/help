@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-31T20:56:24+08:00",
+  "updated": "2026-12-31T21:56:34+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 183.9,
+      "speed_kbps": 210.7,
       "cors": true,
-      "latency_ms": 696,
-      "checked_at": "2026-12-31T20:56:24+08:00"
-    },
-    {
-      "prefix": "https://gh.padao.fun/",
-      "host": "gh.padao.fun",
-      "speed_kbps": 110.8,
-      "cors": false,
-      "latency_ms": 1154,
-      "checked_at": "2026-12-31T20:56:24+08:00"
-    },
-    {
-      "prefix": "https://gh.catmak.name/",
-      "host": "gh.catmak.name",
-      "speed_kbps": 87.4,
-      "cors": false,
-      "latency_ms": 1464,
-      "checked_at": "2026-12-31T20:56:24+08:00"
+      "latency_ms": 607,
+      "checked_at": "2026-12-31T21:56:34+08:00"
     },
     {
       "prefix": "https://gh.monlor.com/",
       "host": "gh.monlor.com",
-      "speed_kbps": 72.5,
+      "speed_kbps": 93.7,
       "cors": true,
-      "latency_ms": 1765,
-      "checked_at": "2026-12-31T20:56:24+08:00"
+      "latency_ms": 1366,
+      "checked_at": "2026-12-31T21:56:34+08:00"
     },
     {
-      "prefix": "https://ghm.078465.xyz/",
-      "host": "ghm.078465.xyz",
-      "speed_kbps": 62.7,
-      "cors": true,
-      "latency_ms": 2042,
-      "checked_at": "2026-12-31T20:56:24+08:00"
+      "prefix": "https://gh.padao.fun/",
+      "host": "gh.padao.fun",
+      "speed_kbps": 98.1,
+      "cors": false,
+      "latency_ms": 1304,
+      "checked_at": "2026-12-31T21:56:34+08:00"
     },
     {
-      "prefix": "https://cdn.akaere.online/",
-      "host": "cdn.akaere.online",
-      "speed_kbps": 62.4,
+      "prefix": "https://gh.07150721.xyz/",
+      "host": "gh.07150721.xyz",
+      "speed_kbps": 82.4,
       "cors": true,
-      "latency_ms": 2051,
-      "checked_at": "2026-12-31T20:56:24+08:00"
+      "latency_ms": 1554,
+      "checked_at": "2026-12-31T21:56:34+08:00"
+    },
+    {
+      "prefix": "https://free.cn.eu.org/",
+      "host": "free.cn.eu.org",
+      "speed_kbps": 80.9,
+      "cors": false,
+      "latency_ms": 1581,
+      "checked_at": "2026-12-31T21:56:34+08:00"
+    },
+    {
+      "prefix": "https://getgit.love8yun.eu.org/",
+      "host": "getgit.love8yun.eu.org",
+      "speed_kbps": 72.0,
+      "cors": true,
+      "latency_ms": 1778,
+      "checked_at": "2026-12-31T21:56:34+08:00"
     }
   ]
 }
