@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-01T18:56:15+08:00",
+  "updated": "2027-01-01T19:56:56+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://wget.la/",
-      "host": "wget.la",
-      "speed_kbps": 296.1,
-      "cors": false,
-      "latency_ms": 432,
-      "checked_at": "2027-01-01T18:56:15+08:00"
-    },
-    {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 148.2,
+      "speed_kbps": 232.3,
       "cors": true,
-      "latency_ms": 863,
-      "checked_at": "2027-01-01T18:56:15+08:00"
+      "latency_ms": 551,
+      "checked_at": "2027-01-01T19:56:56+08:00"
+    },
+    {
+      "prefix": "https://cfgh.ikgy.top/",
+      "host": "cfgh.ikgy.top",
+      "speed_kbps": 166.6,
+      "cors": true,
+      "latency_ms": 768,
+      "checked_at": "2027-01-01T19:56:56+08:00"
+    },
+    {
+      "prefix": "https://wget.la/",
+      "host": "wget.la",
+      "speed_kbps": 141.3,
+      "cors": false,
+      "latency_ms": 905,
+      "checked_at": "2027-01-01T19:56:56+08:00"
+    },
+    {
+      "prefix": "https://ggg.clwap.dpdns.org/",
+      "host": "ggg.clwap.dpdns.org",
+      "speed_kbps": 98.3,
+      "cors": true,
+      "latency_ms": 1302,
+      "checked_at": "2027-01-01T19:56:56+08:00"
+    },
+    {
+      "prefix": "https://cdn.akaere.online/",
+      "host": "cdn.akaere.online",
+      "speed_kbps": 75.9,
+      "cors": true,
+      "latency_ms": 1685,
+      "checked_at": "2027-01-01T19:56:56+08:00"
     },
     {
       "prefix": "https://gh.07150721.xyz/",
       "host": "gh.07150721.xyz",
-      "speed_kbps": 112.3,
+      "speed_kbps": 75.4,
       "cors": true,
-      "latency_ms": 1140,
-      "checked_at": "2027-01-01T18:56:15+08:00"
-    },
-    {
-      "prefix": "https://gh.catmak.name/",
-      "host": "gh.catmak.name",
-      "speed_kbps": 94.8,
-      "cors": false,
-      "latency_ms": 1350,
-      "checked_at": "2027-01-01T18:56:15+08:00"
-    },
-    {
-      "prefix": "https://mousegithubproxy.cc.cd/",
-      "host": "mousegithubproxy.cc.cd",
-      "speed_kbps": 81.9,
-      "cors": true,
-      "latency_ms": 1562,
-      "checked_at": "2027-01-01T18:56:15+08:00"
-    },
-    {
-      "prefix": "https://fastgit.cc/",
-      "host": "fastgit.cc",
-      "speed_kbps": 80.7,
-      "cors": true,
-      "latency_ms": 1586,
-      "checked_at": "2027-01-01T18:56:15+08:00"
+      "latency_ms": 1696,
+      "checked_at": "2027-01-01T19:56:56+08:00"
     }
   ]
 }
