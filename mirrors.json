@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-01T10:56:31+08:00",
+  "updated": "2027-01-01T11:56:02+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
+      "prefix": "https://gh.qfmc0721.cc.cd/",
+      "host": "gh.qfmc0721.cc.cd",
+      "speed_kbps": 293.3,
+      "cors": true,
+      "latency_ms": 436,
+      "checked_at": "2027-01-01T11:56:02+08:00"
+    },
+    {
+      "prefix": "https://edgeone.gh-proxy.org/",
+      "host": "edgeone.gh-proxy.org",
+      "speed_kbps": 236.0,
+      "cors": true,
+      "latency_ms": 542,
+      "checked_at": "2027-01-01T11:56:02+08:00"
+    },
+    {
       "prefix": "https://wget.la/",
       "host": "wget.la",
-      "speed_kbps": 297.5,
+      "speed_kbps": 208.7,
       "cors": false,
-      "latency_ms": 430,
-      "checked_at": "2027-01-01T10:56:31+08:00"
+      "latency_ms": 613,
+      "checked_at": "2027-01-01T11:56:02+08:00"
     },
     {
       "prefix": "https://gh.acmsz.top/",
       "host": "gh.acmsz.top",
-      "speed_kbps": 238.6,
+      "speed_kbps": 170.8,
       "cors": true,
-      "latency_ms": 536,
-      "checked_at": "2027-01-01T10:56:31+08:00"
+      "latency_ms": 749,
+      "checked_at": "2027-01-01T11:56:02+08:00"
     },
     {
-      "prefix": "https://gh.qfmc0721.cc.cd/",
-      "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 133.8,
+      "prefix": "https://getgit.love8yun.eu.org/",
+      "host": "getgit.love8yun.eu.org",
+      "speed_kbps": 144.6,
       "cors": true,
-      "latency_ms": 956,
-      "checked_at": "2027-01-01T10:56:31+08:00"
+      "latency_ms": 885,
+      "checked_at": "2027-01-01T11:56:02+08:00"
     },
     {
-      "prefix": "https://ggg.clwap.dpdns.org/",
-      "host": "ggg.clwap.dpdns.org",
-      "speed_kbps": 116.8,
+      "prefix": "https://gh-proxy.com/",
+      "host": "gh-proxy.com",
+      "speed_kbps": 125.3,
       "cors": true,
-      "latency_ms": 1095,
-      "checked_at": "2027-01-01T10:56:31+08:00"
-    },
-    {
-      "prefix": "https://cdn.akaere.online/",
-      "host": "cdn.akaere.online",
-      "speed_kbps": 99.3,
-      "cors": true,
-      "latency_ms": 1289,
-      "checked_at": "2027-01-01T10:56:31+08:00"
-    },
-    {
-      "prefix": "https://xsadwsd.kdns.fr/",
-      "host": "xsadwsd.kdns.fr",
-      "speed_kbps": 97.2,
-      "cors": true,
-      "latency_ms": 1316,
-      "checked_at": "2027-01-01T10:56:31+08:00"
+      "latency_ms": 1021,
+      "checked_at": "2027-01-01T11:56:02+08:00"
     }
   ]
 }
