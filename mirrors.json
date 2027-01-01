@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-01T07:56:24+08:00",
+  "updated": "2027-01-01T08:55:52+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
+      "prefix": "https://cfgh.ikgy.top/",
+      "host": "cfgh.ikgy.top",
+      "speed_kbps": 407.7,
+      "cors": true,
+      "latency_ms": 313,
+      "checked_at": "2027-01-01T08:55:52+08:00"
+    },
+    {
       "prefix": "https://gh.qfmc0721.cc.cd/",
       "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 376.2,
+      "speed_kbps": 404.9,
       "cors": true,
-      "latency_ms": 340,
-      "checked_at": "2027-01-01T07:56:24+08:00"
+      "latency_ms": 316,
+      "checked_at": "2027-01-01T08:55:52+08:00"
     },
     {
       "prefix": "https://gh-proxy.com/",
       "host": "gh-proxy.com",
-      "speed_kbps": 365.6,
+      "speed_kbps": 306.8,
       "cors": true,
-      "latency_ms": 350,
-      "checked_at": "2027-01-01T07:56:24+08:00"
-    },
-    {
-      "prefix": "https://gh.acmsz.top/",
-      "host": "gh.acmsz.top",
-      "speed_kbps": 279.0,
-      "cors": true,
-      "latency_ms": 458,
-      "checked_at": "2027-01-01T07:56:24+08:00"
+      "latency_ms": 417,
+      "checked_at": "2027-01-01T08:55:52+08:00"
     },
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 247.9,
+      "speed_kbps": 179.8,
       "cors": true,
-      "latency_ms": 516,
-      "checked_at": "2027-01-01T07:56:24+08:00"
+      "latency_ms": 711,
+      "checked_at": "2027-01-01T08:55:52+08:00"
     },
     {
-      "prefix": "https://cfgh.ikgy.top/",
-      "host": "cfgh.ikgy.top",
-      "speed_kbps": 188.6,
+      "prefix": "https://cors.isteed.cc/",
+      "host": "cors.isteed.cc",
+      "speed_kbps": 148.8,
       "cors": true,
-      "latency_ms": 678,
-      "checked_at": "2027-01-01T07:56:24+08:00"
+      "latency_ms": 860,
+      "checked_at": "2027-01-01T08:55:52+08:00"
     },
     {
-      "prefix": "https://gh.dpik.top/",
-      "host": "gh.dpik.top",
-      "speed_kbps": 164.3,
-      "cors": false,
-      "latency_ms": 779,
-      "checked_at": "2027-01-01T07:56:24+08:00"
+      "prefix": "https://gh.acmsz.top/",
+      "host": "gh.acmsz.top",
+      "speed_kbps": 142.8,
+      "cors": true,
+      "latency_ms": 896,
+      "checked_at": "2027-01-01T08:55:52+08:00"
     }
   ]
 }
