@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-02T00:57:34+08:00",
+  "updated": "2027-01-02T01:56:10+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://gh.qfmc0721.cc.cd/",
       "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 349.8,
+      "speed_kbps": 327.3,
       "cors": true,
-      "latency_ms": 365,
-      "checked_at": "2027-01-02T00:57:34+08:00"
-    },
-    {
-      "prefix": "https://gh.acmsz.top/",
-      "host": "gh.acmsz.top",
-      "speed_kbps": 164.1,
-      "cors": true,
-      "latency_ms": 779,
-      "checked_at": "2027-01-02T00:57:34+08:00"
+      "latency_ms": 391,
+      "checked_at": "2027-01-02T01:56:10+08:00"
     },
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 126.9,
+      "speed_kbps": 295.4,
       "cors": true,
-      "latency_ms": 1008,
-      "checked_at": "2027-01-02T00:57:34+08:00"
+      "latency_ms": 433,
+      "checked_at": "2027-01-02T01:56:10+08:00"
     },
     {
-      "prefix": "https://ghproxy.mirror.skybyte.me/",
-      "host": "ghproxy.mirror.skybyte.me",
-      "speed_kbps": 79.6,
+      "prefix": "https://gh.acmsz.top/",
+      "host": "gh.acmsz.top",
+      "speed_kbps": 161.4,
+      "cors": true,
+      "latency_ms": 793,
+      "checked_at": "2027-01-02T01:56:10+08:00"
+    },
+    {
+      "prefix": "https://github.tbap.top/",
+      "host": "github.tbap.top",
+      "speed_kbps": 106.6,
       "cors": false,
-      "latency_ms": 1607,
-      "checked_at": "2027-01-02T00:57:34+08:00"
+      "latency_ms": 1200,
+      "checked_at": "2027-01-02T01:56:10+08:00"
     },
     {
-      "prefix": "https://ghproxy.xzhouqd.com/",
-      "host": "ghproxy.xzhouqd.com",
-      "speed_kbps": 61.4,
+      "prefix": "https://fastgit.cc/",
+      "host": "fastgit.cc",
+      "speed_kbps": 93.9,
       "cors": true,
-      "latency_ms": 2085,
-      "checked_at": "2027-01-02T00:57:34+08:00"
+      "latency_ms": 1363,
+      "checked_at": "2027-01-02T01:56:10+08:00"
     },
     {
-      "prefix": "https://gh-proxy.org/",
-      "host": "gh-proxy.org",
-      "speed_kbps": 57.9,
+      "prefix": "https://cfgh.ikgy.top/",
+      "host": "cfgh.ikgy.top",
+      "speed_kbps": 88.2,
       "cors": true,
-      "latency_ms": 2210,
-      "checked_at": "2027-01-02T00:57:34+08:00"
+      "latency_ms": 1450,
+      "checked_at": "2027-01-02T01:56:10+08:00"
     }
   ]
 }
