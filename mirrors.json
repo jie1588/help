@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-01T14:56:10+08:00",
+  "updated": "2027-01-01T15:56:55+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 247.4,
+      "speed_kbps": 215.4,
       "cors": true,
-      "latency_ms": 517,
-      "checked_at": "2027-01-01T14:56:10+08:00"
+      "latency_ms": 594,
+      "checked_at": "2027-01-01T15:56:55+08:00"
     },
     {
       "prefix": "https://wget.la/",
       "host": "wget.la",
-      "speed_kbps": 197.0,
+      "speed_kbps": 197.4,
       "cors": false,
-      "latency_ms": 649,
-      "checked_at": "2027-01-01T14:56:10+08:00"
+      "latency_ms": 648,
+      "checked_at": "2027-01-01T15:56:55+08:00"
     },
     {
-      "prefix": "https://gh.idayer.com/",
-      "host": "gh.idayer.com",
-      "speed_kbps": 117.2,
+      "prefix": "https://fastgit.cc/",
+      "host": "fastgit.cc",
+      "speed_kbps": 80.9,
       "cors": true,
-      "latency_ms": 1092,
-      "checked_at": "2027-01-01T14:56:10+08:00"
+      "latency_ms": 1581,
+      "checked_at": "2027-01-01T15:56:55+08:00"
+    },
+    {
+      "prefix": "https://ghm.078465.xyz/",
+      "host": "ghm.078465.xyz",
+      "speed_kbps": 79.4,
+      "cors": true,
+      "latency_ms": 1611,
+      "checked_at": "2027-01-01T15:56:55+08:00"
     },
     {
       "prefix": "https://gh.noki.eu.org/",
       "host": "gh.noki.eu.org",
-      "speed_kbps": 90.4,
+      "speed_kbps": 87.5,
       "cors": false,
-      "latency_ms": 1415,
-      "checked_at": "2027-01-01T14:56:10+08:00"
+      "latency_ms": 1462,
+      "checked_at": "2027-01-01T15:56:55+08:00"
     },
     {
-      "prefix": "https://gg.z321.cc.cd/",
-      "host": "gg.z321.cc.cd",
-      "speed_kbps": 78.5,
+      "prefix": "https://gh-proxy.org/",
+      "host": "gh-proxy.org",
+      "speed_kbps": 73.8,
       "cors": true,
-      "latency_ms": 1631,
-      "checked_at": "2027-01-01T14:56:10+08:00"
-    },
-    {
-      "prefix": "https://gh.monlor.com/",
-      "host": "gh.monlor.com",
-      "speed_kbps": 75.7,
-      "cors": true,
-      "latency_ms": 1690,
-      "checked_at": "2027-01-01T14:56:10+08:00"
+      "latency_ms": 1734,
+      "checked_at": "2027-01-01T15:56:55+08:00"
     }
   ]
 }
