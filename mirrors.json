@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-02T13:56:30+08:00",
+  "updated": "2027-01-02T14:56:43+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 177.9,
+      "speed_kbps": 197.6,
       "cors": true,
-      "latency_ms": 719,
-      "checked_at": "2027-01-02T13:56:30+08:00"
+      "latency_ms": 647,
+      "checked_at": "2027-01-02T14:56:43+08:00"
     },
     {
       "prefix": "https://gh.qfmc0721.cc.cd/",
       "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 153.6,
+      "speed_kbps": 175.1,
       "cors": true,
-      "latency_ms": 833,
-      "checked_at": "2027-01-02T13:56:30+08:00"
+      "latency_ms": 731,
+      "checked_at": "2027-01-02T14:56:43+08:00"
     },
     {
       "prefix": "https://cdn.akaere.online/",
       "host": "cdn.akaere.online",
-      "speed_kbps": 71.7,
+      "speed_kbps": 72.8,
       "cors": true,
-      "latency_ms": 1784,
-      "checked_at": "2027-01-02T13:56:30+08:00"
+      "latency_ms": 1759,
+      "checked_at": "2027-01-02T14:56:43+08:00"
     },
     {
-      "prefix": "https://gh-proxy.org/",
-      "host": "gh-proxy.org",
-      "speed_kbps": 69.4,
+      "prefix": "https://gh.idayer.com/",
+      "host": "gh.idayer.com",
+      "speed_kbps": 71.5,
       "cors": true,
-      "latency_ms": 1844,
-      "checked_at": "2027-01-02T13:56:30+08:00"
+      "latency_ms": 1790,
+      "checked_at": "2027-01-02T14:56:43+08:00"
     },
     {
-      "prefix": "https://gh.h233.eu.org/",
-      "host": "gh.h233.eu.org",
-      "speed_kbps": 67.1,
+      "prefix": "https://ghm.078465.xyz/",
+      "host": "ghm.078465.xyz",
+      "speed_kbps": 68.2,
       "cors": true,
-      "latency_ms": 1908,
-      "checked_at": "2027-01-02T13:56:30+08:00"
+      "latency_ms": 1875,
+      "checked_at": "2027-01-02T14:56:43+08:00"
     },
     {
-      "prefix": "https://cfgh.ikgy.top/",
-      "host": "cfgh.ikgy.top",
-      "speed_kbps": 66.9,
+      "prefix": "https://gh.monlor.com/",
+      "host": "gh.monlor.com",
+      "speed_kbps": 58.7,
       "cors": true,
-      "latency_ms": 1912,
-      "checked_at": "2027-01-02T13:56:30+08:00"
+      "latency_ms": 2181,
+      "checked_at": "2027-01-02T14:56:43+08:00"
     }
   ]
 }
