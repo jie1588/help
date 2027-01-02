@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-02T20:56:50+08:00",
+  "updated": "2027-01-02T21:56:11+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://gh.acmsz.top/",
-      "host": "gh.acmsz.top",
-      "speed_kbps": 128.9,
+      "prefix": "https://edgeone.gh-proxy.org/",
+      "host": "edgeone.gh-proxy.org",
+      "speed_kbps": 132.8,
       "cors": true,
-      "latency_ms": 992,
-      "checked_at": "2027-01-02T20:56:50+08:00"
+      "latency_ms": 963,
+      "checked_at": "2027-01-02T21:56:11+08:00"
     },
     {
       "prefix": "https://gh.padao.fun/",
       "host": "gh.padao.fun",
-      "speed_kbps": 106.7,
+      "speed_kbps": 116.5,
       "cors": false,
-      "latency_ms": 1199,
-      "checked_at": "2027-01-02T20:56:50+08:00"
+      "latency_ms": 1099,
+      "checked_at": "2027-01-02T21:56:11+08:00"
     },
     {
-      "prefix": "https://gh.h233.eu.org/",
-      "host": "gh.h233.eu.org",
-      "speed_kbps": 81.8,
+      "prefix": "https://gh.acmsz.top/",
+      "host": "gh.acmsz.top",
+      "speed_kbps": 100.7,
       "cors": true,
-      "latency_ms": 1564,
-      "checked_at": "2027-01-02T20:56:50+08:00"
+      "latency_ms": 1270,
+      "checked_at": "2027-01-02T21:56:11+08:00"
     },
     {
-      "prefix": "https://github.boki.moe/",
-      "host": "github.boki.moe",
-      "speed_kbps": 69.9,
+      "prefix": "https://ghm.078465.xyz/",
+      "host": "ghm.078465.xyz",
+      "speed_kbps": 73.9,
       "cors": true,
-      "latency_ms": 1831,
-      "checked_at": "2027-01-02T20:56:50+08:00"
+      "latency_ms": 1731,
+      "checked_at": "2027-01-02T21:56:11+08:00"
     },
     {
-      "prefix": "https://cdn.akaere.online/",
-      "host": "cdn.akaere.online",
+      "prefix": "https://fastgit.cc/",
+      "host": "fastgit.cc",
       "speed_kbps": 69.6,
       "cors": true,
-      "latency_ms": 1838,
-      "checked_at": "2027-01-02T20:56:50+08:00"
+      "latency_ms": 1839,
+      "checked_at": "2027-01-02T21:56:11+08:00"
     },
     {
-      "prefix": "https://xsadwsd.kdns.fr/",
-      "host": "xsadwsd.kdns.fr",
-      "speed_kbps": 67.5,
+      "prefix": "https://gh.monlor.com/",
+      "host": "gh.monlor.com",
+      "speed_kbps": 65.3,
       "cors": true,
-      "latency_ms": 1896,
-      "checked_at": "2027-01-02T20:56:50+08:00"
+      "latency_ms": 1960,
+      "checked_at": "2027-01-02T21:56:11+08:00"
     }
   ]
 }
