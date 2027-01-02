@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-02T10:56:37+08:00",
+  "updated": "2027-01-02T11:56:02+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 259.2,
+      "speed_kbps": 289.1,
       "cors": true,
-      "latency_ms": 493,
-      "checked_at": "2027-01-02T10:56:37+08:00"
-    },
-    {
-      "prefix": "https://gh.qfmc0721.cc.cd/",
-      "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 205.1,
-      "cors": true,
-      "latency_ms": 624,
-      "checked_at": "2027-01-02T10:56:37+08:00"
+      "latency_ms": 442,
+      "checked_at": "2027-01-02T11:56:02+08:00"
     },
     {
       "prefix": "https://gh-proxy.com/",
       "host": "gh-proxy.com",
-      "speed_kbps": 204.6,
+      "speed_kbps": 222.4,
       "cors": true,
-      "latency_ms": 625,
-      "checked_at": "2027-01-02T10:56:37+08:00"
+      "latency_ms": 575,
+      "checked_at": "2027-01-02T11:56:02+08:00"
+    },
+    {
+      "prefix": "https://gh.qfmc0721.cc.cd/",
+      "host": "gh.qfmc0721.cc.cd",
+      "speed_kbps": 208.1,
+      "cors": true,
+      "latency_ms": 614,
+      "checked_at": "2027-01-02T11:56:02+08:00"
     },
     {
       "prefix": "https://gg.z321.cc.cd/",
       "host": "gg.z321.cc.cd",
-      "speed_kbps": 139.5,
+      "speed_kbps": 110.5,
       "cors": true,
-      "latency_ms": 917,
-      "checked_at": "2027-01-02T10:56:37+08:00"
+      "latency_ms": 1158,
+      "checked_at": "2027-01-02T11:56:02+08:00"
     },
     {
-      "prefix": "https://down.mxw.xx.kg/",
-      "host": "down.mxw.xx.kg",
-      "speed_kbps": 124.7,
+      "prefix": "https://gh-proxy.org/",
+      "host": "gh-proxy.org",
+      "speed_kbps": 108.3,
       "cors": true,
-      "latency_ms": 1026,
-      "checked_at": "2027-01-02T10:56:37+08:00"
+      "latency_ms": 1181,
+      "checked_at": "2027-01-02T11:56:02+08:00"
     },
     {
-      "prefix": "https://ggg.clwap.dpdns.org/",
-      "host": "ggg.clwap.dpdns.org",
-      "speed_kbps": 114.5,
+      "prefix": "https://gh.idayer.com/",
+      "host": "gh.idayer.com",
+      "speed_kbps": 104.1,
       "cors": true,
-      "latency_ms": 1117,
-      "checked_at": "2027-01-02T10:56:37+08:00"
+      "latency_ms": 1229,
+      "checked_at": "2027-01-02T11:56:02+08:00"
     }
   ]
 }
