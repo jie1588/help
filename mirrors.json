@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-02T23:56:18+08:00",
+  "updated": "2027-01-03T00:31:15+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://gh.acmsz.top/",
-      "host": "gh.acmsz.top",
-      "speed_kbps": 114.2,
+      "prefix": "https://gh.qfmc0721.cc.cd/",
+      "host": "gh.qfmc0721.cc.cd",
+      "speed_kbps": 339.7,
       "cors": true,
-      "latency_ms": 1121,
-      "checked_at": "2027-01-02T23:56:18+08:00"
-    },
-    {
-      "prefix": "https://gh.padao.fun/",
-      "host": "gh.padao.fun",
-      "speed_kbps": 108.8,
-      "cors": false,
-      "latency_ms": 1176,
-      "checked_at": "2027-01-02T23:56:18+08:00"
+      "latency_ms": 376,
+      "checked_at": "2027-01-03T00:31:15+08:00"
     },
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 84.2,
+      "speed_kbps": 155.5,
       "cors": true,
-      "latency_ms": 1519,
-      "checked_at": "2027-01-02T23:56:18+08:00"
+      "latency_ms": 822,
+      "checked_at": "2027-01-03T00:31:15+08:00"
     },
     {
-      "prefix": "https://gh.h233.eu.org/",
-      "host": "gh.h233.eu.org",
-      "speed_kbps": 84.1,
+      "prefix": "https://gh.acmsz.top/",
+      "host": "gh.acmsz.top",
+      "speed_kbps": 131.9,
       "cors": true,
-      "latency_ms": 1521,
-      "checked_at": "2027-01-02T23:56:18+08:00"
+      "latency_ms": 970,
+      "checked_at": "2027-01-03T00:31:15+08:00"
     },
     {
-      "prefix": "https://gh.my-website.ccwu.cc/",
-      "host": "gh.my-website.ccwu.cc",
-      "speed_kbps": 73.1,
-      "cors": true,
-      "latency_ms": 1750,
-      "checked_at": "2027-01-02T23:56:18+08:00"
+      "prefix": "https://gh.padao.fun/",
+      "host": "gh.padao.fun",
+      "speed_kbps": 89.2,
+      "cors": false,
+      "latency_ms": 1435,
+      "checked_at": "2027-01-03T00:31:15+08:00"
     },
     {
-      "prefix": "https://gh.monlor.com/",
-      "host": "gh.monlor.com",
-      "speed_kbps": 65.0,
+      "prefix": "https://github.boringhex.top/",
+      "host": "github.boringhex.top",
+      "speed_kbps": 65.6,
       "cors": true,
-      "latency_ms": 1968,
-      "checked_at": "2027-01-02T23:56:18+08:00"
+      "latency_ms": 1950,
+      "checked_at": "2027-01-03T00:31:15+08:00"
+    },
+    {
+      "prefix": "https://hub.glowp.xyz/",
+      "host": "hub.glowp.xyz",
+      "speed_kbps": 67.5,
+      "cors": false,
+      "latency_ms": 1895,
+      "checked_at": "2027-01-03T00:31:15+08:00"
     }
   ]
 }
