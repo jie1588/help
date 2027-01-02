@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-03T01:55:52+08:00",
+  "updated": "2027-01-03T02:55:02+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 300.7,
+      "speed_kbps": 285.5,
       "cors": true,
-      "latency_ms": 425,
-      "checked_at": "2027-01-03T01:55:52+08:00"
+      "latency_ms": 448,
+      "checked_at": "2027-01-03T02:55:02+08:00"
     },
     {
       "prefix": "https://gh.qfmc0721.cc.cd/",
       "host": "gh.qfmc0721.cc.cd",
-      "speed_kbps": 154.6,
+      "speed_kbps": 188.7,
       "cors": true,
-      "latency_ms": 827,
-      "checked_at": "2027-01-03T01:55:52+08:00"
+      "latency_ms": 678,
+      "checked_at": "2027-01-03T02:55:02+08:00"
+    },
+    {
+      "prefix": "https://cdn.akaere.online/",
+      "host": "cdn.akaere.online",
+      "speed_kbps": 133.4,
+      "cors": true,
+      "latency_ms": 959,
+      "checked_at": "2027-01-03T02:55:02+08:00"
+    },
+    {
+      "prefix": "https://mousegithubproxy.cc.cd/",
+      "host": "mousegithubproxy.cc.cd",
+      "speed_kbps": 132.3,
+      "cors": true,
+      "latency_ms": 967,
+      "checked_at": "2027-01-03T02:55:02+08:00"
     },
     {
       "prefix": "https://gh.acmsz.top/",
       "host": "gh.acmsz.top",
-      "speed_kbps": 129.5,
+      "speed_kbps": 127.4,
       "cors": true,
-      "latency_ms": 988,
-      "checked_at": "2027-01-03T01:55:52+08:00"
+      "latency_ms": 1004,
+      "checked_at": "2027-01-03T02:55:02+08:00"
     },
     {
       "prefix": "https://gh.h233.eu.org/",
       "host": "gh.h233.eu.org",
-      "speed_kbps": 126.4,
+      "speed_kbps": 125.7,
       "cors": true,
-      "latency_ms": 1012,
-      "checked_at": "2027-01-03T01:55:52+08:00"
-    },
-    {
-      "prefix": "https://ghgo.de5.net/",
-      "host": "ghgo.de5.net",
-      "speed_kbps": 122.2,
-      "cors": true,
-      "latency_ms": 1047,
-      "checked_at": "2027-01-03T01:55:52+08:00"
-    },
-    {
-      "prefix": "https://gh.monlor.com/",
-      "host": "gh.monlor.com",
-      "speed_kbps": 103.7,
-      "cors": true,
-      "latency_ms": 1233,
-      "checked_at": "2027-01-03T01:55:52+08:00"
+      "latency_ms": 1018,
+      "checked_at": "2027-01-03T02:55:02+08:00"
     }
   ]
 }
