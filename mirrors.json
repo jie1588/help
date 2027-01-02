@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "updated": "2027-01-02T15:56:41+08:00",
+  "updated": "2027-01-02T16:56:30+08:00",
   "target": "https://github.com/jie1588/help/releases/download/v1/xh-bt.mp4",
   "threshold_kbps": 40.0,
   "prefixes": [
     {
-      "prefix": "https://gh.acmsz.top/",
-      "host": "gh.acmsz.top",
-      "speed_kbps": 269.1,
-      "cors": true,
-      "latency_ms": 475,
-      "checked_at": "2027-01-02T15:56:41+08:00"
-    },
-    {
       "prefix": "https://edgeone.gh-proxy.org/",
       "host": "edgeone.gh-proxy.org",
-      "speed_kbps": 192.2,
+      "speed_kbps": 380.9,
       "cors": true,
-      "latency_ms": 666,
-      "checked_at": "2027-01-02T15:56:41+08:00"
+      "latency_ms": 336,
+      "checked_at": "2027-01-02T16:56:30+08:00"
     },
     {
       "prefix": "https://gh.padao.fun/",
       "host": "gh.padao.fun",
-      "speed_kbps": 106.2,
+      "speed_kbps": 121.1,
       "cors": false,
-      "latency_ms": 1205,
-      "checked_at": "2027-01-02T15:56:41+08:00"
+      "latency_ms": 1057,
+      "checked_at": "2027-01-02T16:56:30+08:00"
+    },
+    {
+      "prefix": "https://gh.acmsz.top/",
+      "host": "gh.acmsz.top",
+      "speed_kbps": 103.5,
+      "cors": true,
+      "latency_ms": 1236,
+      "checked_at": "2027-01-02T16:56:30+08:00"
+    },
+    {
+      "prefix": "https://gh.monlor.com/",
+      "host": "gh.monlor.com",
+      "speed_kbps": 80.7,
+      "cors": true,
+      "latency_ms": 1586,
+      "checked_at": "2027-01-02T16:56:30+08:00"
     },
     {
       "prefix": "https://cdn.akaere.online/",
       "host": "cdn.akaere.online",
-      "speed_kbps": 88.8,
+      "speed_kbps": 77.3,
       "cors": true,
-      "latency_ms": 1442,
-      "checked_at": "2027-01-02T15:56:41+08:00"
+      "latency_ms": 1655,
+      "checked_at": "2027-01-02T16:56:30+08:00"
     },
     {
-      "prefix": "https://gh.idayer.com/",
-      "host": "gh.idayer.com",
-      "speed_kbps": 88.7,
-      "cors": true,
-      "latency_ms": 1443,
-      "checked_at": "2027-01-02T15:56:41+08:00"
-    },
-    {
-      "prefix": "https://github.1ms.xx.kg/",
-      "host": "github.1ms.xx.kg",
-      "speed_kbps": 84.7,
-      "cors": true,
-      "latency_ms": 1511,
-      "checked_at": "2027-01-02T15:56:41+08:00"
+      "prefix": "https://gh.catmak.name/",
+      "host": "gh.catmak.name",
+      "speed_kbps": 85.9,
+      "cors": false,
+      "latency_ms": 1490,
+      "checked_at": "2027-01-02T16:56:30+08:00"
     }
   ]
 }
